@@ -10,13 +10,13 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://cumbreal.vercel.app'),
-  title: 'Cumbreal: prueba antes de elegir',
+  title: 'Cumbreal: antes de la cumbre, prueba el camino',
   description,
   openGraph: {
     type: 'website',
     locale: 'es_SV',
     siteName: 'Cumbreal',
-    title: 'Cumbreal: prueba antes de elegir',
+    title: 'Cumbreal: antes de la cumbre, prueba el camino',
     description,
     images: [{ url: '/brand/landscapes/cumbreal-summit.webp', width: 1600, height: 893, alt: 'Montañas de papel recortado con un sendero hacia la cumbre' }],
   },
