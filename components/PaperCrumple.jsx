@@ -1,5 +1,5 @@
 'use client';
-/* eslint-disable react-hooks/refs, react-hooks/set-state-in-effect, @next/next/no-img-element -- React Bits registry code kept verbatim; it predates these React Compiler rules. */
+/* eslint-disable react-hooks/refs, react-hooks/set-state-in-effect, @next/next/no-img-element -- React Bits registry code, verbatim except: a hitLabel prop names the hit button, the canvas is role=img with the alt once ready (not the root, whose img role would hide the focusable button), and the English status strings are gone. It predates these React Compiler rules. */
 
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -240,6 +240,7 @@ function createPaperPath(rest, triangles, shortSide, density, sharpness, depth, 
 const PaperCrumple = ({
   src,
   alt = 'Crumplable image',
+  hitLabel = alt,
   backSrc = '',
   width = 320,
   height = 400,
@@ -1082,7 +1083,9 @@ const PaperCrumple = ({
       <canvas
         ref={canvasRef}
         className="paper-crumple-canvas"
-        aria-hidden="true"
+        role={status === 'ready' ? 'img' : undefined}
+        aria-label={status === 'ready' ? alt : undefined}
+        aria-hidden={status === 'ready' ? undefined : 'true'}
         style={{ visibility: status === 'ready' ? 'visible' : 'hidden', filter: shadowFilter }}
       />
       {status !== 'ready' && (
@@ -1103,18 +1106,11 @@ const PaperCrumple = ({
         type="button"
         className="paper-crumple-hit"
         disabled={disabled || status !== 'ready'}
-        aria-label={`${alt}. Hold to crumple and drag. Keyboard: hold Space or Enter, arrow keys to move, Escape to reset.`}
+        aria-label={hitLabel}
         aria-pressed="false"
         style={{ visibility: status === 'ready' ? 'visible' : 'hidden' }}
       />
       <span className="paper-crumple-focus" aria-hidden="true" />
-      <span className="paper-crumple-sr" role="status">
-        {status === 'loading'
-          ? 'Loading interactive paper.'
-          : status === 'error'
-            ? 'Interactive paper unavailable. Showing the original image.'
-            : ''}
-      </span>
     </div>
   );
 };
