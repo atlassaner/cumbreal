@@ -2,9 +2,9 @@
 /* Hallmark · dismissed 49 · the quiet confirm buttons take .btn-quiet from app/globals.css, which sets white-space: nowrap */
 .form { display: grid; }
 .form fieldset { margin-top: var(--space-xs); }
-.head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 24px; }
-.cumbi { flex-shrink: 0; width: 56px; height: 56px; }
-.submit { justify-self: start; }
+/* On a phone Cumbi peeks over the sheet's cut edge, standing behind the paper. */
+.cumbi { position: absolute; z-index: -2; top: -64px; right: 12%; width: 88px; height: 88px; }
+.submit { justify-self: start; margin-top: var(--space-2xs); }
 .slot { min-height: 2lh; margin-top: var(--space-md); }
 .slot p { max-width: 46ch; }
 @media (min-width: 60rem) { .cumbi { display: none; } }

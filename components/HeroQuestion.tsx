@@ -85,10 +85,8 @@ export default function HeroQuestion() {
 
   return (
     <form ref={formRef} id="pregunta-1" method="get" action="/explorar" className={`sheet ${s.form}`} onSubmit={submit}>
-      <div className={s.head}>
-        <p className="q-progress">Pregunta 1 de {TOTAL}</p>
-        <Image className={s.cumbi} src="/brand/cumbi/curioso.svg" width={56} height={56} alt="Cumbi curioso, con un signo de pregunta" />
-      </div>
+      <Image className={s.cumbi} src="/brand/cumbi/curioso.svg" width={88} height={88} alt="Cumbi curioso, con un signo de pregunta" />
+      <p className="q-progress">Pregunta 1 de {TOTAL}</p>
       <fieldset
         aria-describedby={error ? 'h-q1-error' : undefined}
         data-error={error || undefined}
