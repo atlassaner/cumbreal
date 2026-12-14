@@ -22,16 +22,16 @@ const STRETCHES = [
   },
 ];
 
-// The home's one line per route, trimmed to eight words or fewer (orchestrator decision 2, recorded in rebuild/ux.md §6.4).
+// The home's one line per route: eight words or fewer, about 80 words for the list (orchestrator decision 2, recorded in rebuild/ux.md §6.4).
 const ROUTE_LINES: Record<string, string> = {
-  software: 'Herramientas digitales para escuelas, negocios y tu comunidad.',
-  health: 'Cuidado, prevención y educación en salud comunitaria.',
-  design: 'Imagen y relato para marcas y causas locales.',
-  energy: 'Sistemas eléctricos, automatización y uso eficiente de energía.',
-  business: 'Convierte una idea de negocio en proyecto organizado.',
-  agriculture: 'Cultivar, transformar alimentos y cuidar los recursos naturales.',
-  tourism: 'Experiencias con la cultura y los paisajes salvadoreños.',
-  logistics: 'Inventarios, información y rutas para que todo llegue.',
+  software: 'Herramientas digitales para tu comunidad.',
+  health: 'Cuidado y prevención en tu comunidad.',
+  design: 'Imagen y relato para causas locales.',
+  energy: 'Electricidad, automatización y energía eficiente.',
+  business: 'Ideas de negocio convertidas en proyectos.',
+  agriculture: 'Cultivos, alimentos y recursos naturales.',
+  tourism: 'Cultura y paisajes de El Salvador.',
+  logistics: 'Inventarios, rutas y envíos que llegan.',
 };
 
 export default function Home() {
@@ -88,11 +88,11 @@ export default function Home() {
 
         <div className={`ridge-cut ${s.field}`}>
           <section className={s.section} aria-labelledby="rutas">
-            <div className="container">
+            {/* The intro line is the cut rebuild/ux.md §6.4 names, made to keep this screen under the 95-word budget. */}
+            <div className={`container ${s.routesGrid}`}>
               <h2 id="rutas" className={s.h2}>
                 Hay más de una forma de llegar.
               </h2>
-              <p className={s.intro}>Ocho rutas para explorar. Al terminar, verás cuáles se parecen más a tus respuestas.</p>
               <ul className={s.routes}>
                 {PATHWAYS.map((p) => (
                   <li key={p.id} className={s.route}>
@@ -104,7 +104,7 @@ export default function Home() {
             </div>
           </section>
 
-          <section className={`${s.section} ${s.whatSection}`} aria-labelledby="que-es">
+          <section className={s.section} aria-labelledby="que-es">
             <div className={`container ${s.what}`}>
               <h2 id="que-es" className={`${s.h2} ${s.whatTitle}`}>
                 Lo que es y lo que no es

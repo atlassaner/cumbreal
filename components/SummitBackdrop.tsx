@@ -50,7 +50,7 @@ export default function SummitBackdrop() {
           depthOfField={0}
           fog={0.15}
           intro={false}
-          mouseInteraction={live.fine}
+          mouseInteraction={live.fine && !paused}
           speed={paused ? 0 : 0.25}
           morph={paused ? 0 : 0.2}
           opacity={0.7}
