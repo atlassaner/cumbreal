@@ -1,0 +1,10 @@
+/* Hallmark · component styles of the build stamped in app/globals.css (theme: custom, brand lock) */
+.header { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: var(--header-height); }
+.logo { display: inline-flex; align-items: center; min-height: 44px; border-radius: var(--radius-control); }
+.logo img { width: auto; height: 32px; }
+.nav { display: inline-flex; align-items: center; min-height: 44px; padding-inline: var(--space-2xs); border-radius: var(--radius-control); color: var(--color-ink); font-weight: 600; text-decoration: none; white-space: nowrap; transition: color var(--dur-short) var(--ease-out); }
+@media (hover: hover) { .nav:hover { color: var(--color-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; } }
+.nav:active { color: var(--color-ink); }
+@media (max-width: 40rem) { .bar { min-height: 56px; } .logo img { height: 28px; } }
+@media (prefers-reduced-motion: reduce) { .nav { transition: none; } }

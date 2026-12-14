@@ -1,4 +1,5 @@
 'use client';
+/* eslint-disable react-hooks/refs, react-hooks/set-state-in-effect, @next/next/no-img-element -- React Bits registry code kept verbatim; it predates these React Compiler rules. */
 
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';

@@ -1,0 +1,31 @@
+{
+  "scanned": "2026-12-14",
+  "findings": {
+    "design_md": "none at the root",
+    "brand": ".hallmark/brand-spec.md (brand lock; measured tokens and contrast in rebuild/brand.md)",
+    "fonts": "old app/layout.tsx:3 loads Inter + DM Serif Display (dropped, PLAN §1); Besley 500 + Figtree 400/600 decided (PLAN §7.4, brand-spec.md:20), via next/font/google",
+    "palette": "brand-spec.md:6-17: canvas #F7F4EC, surface #E8EDE9, ink #22313A, ink-muted #5A6B75, accent #28697A, accent-fill #F2AA2E, error #AD391F, disabled #8B9CA6, rule #9AA9B1; teal #3B8078 large/fills only; ember #F35524 Cumbi backpack only",
+    "motion": "no motion library (package.json); three 0.180 only for the PaperCrumple trial",
+    "spacing": "none left (Tailwind removed in a26b8e5); Hallmark scale from the scaffold",
+    "framework": "Next.js 16.4.6 app router, React 18.2.0, TypeScript 5.2 (package.json)",
+    "logic": "lib/diagnosis.ts, lib/riasec.ts, lib/pathways.ts, lib/storage.ts (guest keys) kept; tests/diagnosis.test.cjs 13 tests",
+    "assets": "public/brand/cumbreal-logo-64.webp, -128.webp; public/brand/cumbi/*.svg poses; public/brand/landscapes/cumbreal-summit.webp (1600x893) and -mobile.webp (960x536); app/icon.svg (Cumbi avatar)",
+    "components": "components/Topography.jsx+.css and components/PaperCrumple.jsx+.css (React Bits, trials)",
+    "copy": "rebuild/ux.md is the copy source; every visible string comes from it",
+    "product": "the product is this app; no prior screen to capture (old UI cleared), so the hero is the live question itself"
+  },
+  "preserve": [
+    "brand palette and contrast roles (brand.md §1)",
+    "Besley 500 display, Figtree 400/600 body and figures",
+    "logo webps, never redrawn",
+    "Cumbi poses as <img>, pose per state (brand.md §4)",
+    "lib/ scoring logic and storage keys",
+    "ux.md copy, states, keyboard path, titles and meta"
+  ],
+  "introduce": [
+    "Hallmark custom run under the brand lock: tokens.css, base.css, stamp, gates",
+    "hero with question 1 live as a GET form (signature)",
+    "paper-cut landscape depth, no glass",
+    "Topography and PaperCrumple trials behind dynamic imports"
+  ]
+}

@@ -1,0 +1,33 @@
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 2.6vw + 1.25rem, 3.5rem); --text-display: clamp(2.75rem, 3.2vw + 1.5rem, 4.5rem);
+  --text-section: clamp(2rem, 2vw + 1.25rem, 3rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.3125rem);
+  --text-question: clamp(1.375rem, 0.6vw + 1.15rem, 1.625rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --header-height: 72px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  /* Brand lock: values from .hallmark/brand-spec.md, contrast measured in rebuild/brand.md. */
+  --color-paper: oklch(96.7% 0.011 89.7);      /* canvas #F7F4EC */
+  --color-paper-2: oklch(94.1% 0.008 151.9);   /* surface, field #E8EDE9 */
+  --color-paper-3: var(--color-paper-2);
+  --color-ink: oklch(30.4% 0.026 235.1);       /* #22313A, 12.18:1 on cream */
+  --color-ink-2: oklch(51.7% 0.026 233.8);     /* ink-muted #5A6B75, 5.04:1 */
+  --color-muted: oklch(51.7% 0.026 233.8);     /* ink-muted, also control borders */
+  --color-rule: oklch(72.6% 0.021 230.8);      /* #9AA9B1, decorative dividers only */
+  --color-accent: oklch(48.7% 0.070 218.1);    /* deep teal #28697A: links, structure, selected */
+  --color-accent-ink: oklch(96.7% 0.011 89.7); /* cream on deep teal, 5.63:1 */
+  --color-focus: oklch(48.7% 0.070 218.1);     /* deep teal ring, 3px at 3px offset */
+  --color-fill: oklch(78.8% 0.153 75.4);       /* amber #F2AA2E, fill only, never text on cream */
+  --color-fill-ink: oklch(30.4% 0.026 235.1);  /* ink on amber, 6.74:1 */
+  --color-error: oklch(51% 0.156 34);          /* #AD391F, 5.65:1 */
+  --color-disabled: oklch(68.3% 0.024 233.6);  /* #8B9CA6, inactive controls only */
+  --color-teal: oklch(55.3% 0.071 185.3);      /* #3B8078, large text and fills only */
+  --font-display: var(--font-besley), "Besley", ui-serif, Georgia, serif;
+  --font-body: var(--font-figtree), "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: var(--font-body);
+  --radius-control: 8px; --radius-card: 16px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -0.02em;
+}

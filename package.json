@@ -9,7 +9,9 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test:diagnosis": "node --test tests/diagnosis.test.cjs",
-    "format": "prettier --write app lib components tests"
+    "format": "prettier --write app lib components tests",
+    "test:storage": "node --test tests/draft.test.cjs",
+    "test": "node --test tests/diagnosis.test.cjs tests/draft.test.cjs"
   },
   "dependencies": {
     "lucide-react": "^0.446.0",

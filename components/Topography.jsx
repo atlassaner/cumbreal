@@ -1,4 +1,5 @@
 'use client';
+/* eslint-disable react-hooks/refs -- React Bits registry code kept verbatim; it predates these React Compiler rules. */
 
 import { useEffect, useRef, useState } from 'react';
 import './Topography.css';
