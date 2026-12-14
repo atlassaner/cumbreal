@@ -8,3 +8,4 @@
 .nav:active { color: var(--color-ink); }
 @media (max-width: 40rem) { .bar { min-height: 56px; } .logo img { height: 28px; } }
 @media (prefers-reduced-motion: reduce) { .nav { transition: none; } }
+@media print { .header { display: none; } }

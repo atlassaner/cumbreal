@@ -12,6 +12,7 @@ html { font-synthesis: none; -webkit-text-size-adjust: 100%; scroll-padding-top:
 h1, h2, h3 { font-weight: 500; line-height: 1.1; letter-spacing: var(--tracking-display); color: var(--color-ink); }
 .num { font-variant-numeric: lining-nums tabular-nums; }
 html.js .no-js-only { display: none; }
+html:not(.js) .js-only { display: none; }
 
 /* A way past the nav. */
 .skip { position: absolute; display: inline-flex; align-items: center; min-height: 44px; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); border-radius: var(--radius-control); background: var(--color-ink); color: var(--color-paper); }
@@ -37,8 +38,9 @@ html.js .no-js-only { display: none; }
 
 /* The question sheet: a flat piece of field paper whose top is cut as a volcano ridge, the same object in the hero and in /explorar.
    The cut lives on ::before so a figure can stand behind the edge without being clipped. */
-.sheet { --ridge: 32px; position: relative; isolation: isolate; min-width: 0; padding: calc(var(--ridge) + var(--space-md)) var(--space-md) var(--space-lg); }
-.sheet::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-paper-2); clip-path: polygon(0 calc(var(--ridge) * 1.0), 10% calc(var(--ridge) * 0.8), 24% calc(var(--ridge) * 0.16), 29% calc(var(--ridge) * 0.1), 34% calc(var(--ridge) * 0.2), 47% calc(var(--ridge) * 0.82), 55% calc(var(--ridge) * 0.7), 68% calc(var(--ridge) * 0.08), 74% 0, 80% calc(var(--ridge) * 0.1), 92% calc(var(--ridge) * 0.72), 100% calc(var(--ridge) * 0.9), 100% 100%, 0 100%); }
+.sheet, .ridge-cut { --ridge: 32px; position: relative; isolation: isolate; }
+.sheet { min-width: 0; padding: calc(var(--ridge) + var(--space-md)) var(--space-md) var(--space-lg); }
+.sheet::before, .ridge-cut::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-paper-2); clip-path: polygon(0 calc(var(--ridge) * 1.0), 10% calc(var(--ridge) * 0.8), 24% calc(var(--ridge) * 0.16), 29% calc(var(--ridge) * 0.1), 34% calc(var(--ridge) * 0.2), 47% calc(var(--ridge) * 0.82), 55% calc(var(--ridge) * 0.7), 68% calc(var(--ridge) * 0.08), 74% 0, 80% calc(var(--ridge) * 0.1), 92% calc(var(--ridge) * 0.72), 100% calc(var(--ridge) * 0.9), 100% 100%, 0 100%); }
 .sheet fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .sheet legend { display: block; width: 100%; padding: 0; }
 .q-progress { font-size: var(--text-sm); font-weight: 600; color: var(--color-muted); font-variant-numeric: lining-nums tabular-nums; }
@@ -46,7 +48,9 @@ html.js .no-js-only { display: none; }
 .q-activity { display: block; margin-top: var(--space-2xs); font: 500 var(--text-question)/1.25 var(--font-display); letter-spacing: -0.01em; color: var(--color-ink); text-wrap: balance; }
 .q-error { min-height: 1lh; margin-top: var(--space-xs); font-weight: 600; color: var(--color-error); }
 .q-note { color: var(--color-muted); }
-@media (min-width: 60rem) { .sheet { --ridge: 56px; padding: calc(var(--ridge) + var(--space-md)) var(--space-xl) var(--space-lg); } .sheet::before { border-radius: 0 0 var(--radius-card) var(--radius-card); } }
+/* The routes band is cut from the same ridge, mirrored, so the two cuts on the page are not one shape twice. */
+.ridge-cut::before { transform: scaleX(-1); }
+@media (min-width: 60rem) { .ridge-cut { --ridge: 64px; } .sheet { --ridge: 56px; padding: calc(var(--ridge) + var(--space-md)) var(--space-xl) var(--space-lg); } .sheet::before { border-radius: 0 0 var(--radius-card) var(--radius-card); } }
 
 /* Five answers as full-width rows; the radio stays in flow at one pixel and the row carries state and ring. */
 .choices { display: grid; gap: var(--space-xs); margin-top: var(--space-md); }
@@ -70,4 +74,11 @@ html.js .no-js-only { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .btn, .btn-quiet, .choice label, .link { transition: none; }
   .btn:active, .btn-quiet:active, .choice input:not(:disabled) + label:active { transform: none; }
+}
+
+/* Print: the /resultados sheet brings its own layout; the chrome stays off paper. */
+@media print {
+  @page { margin: 15mm; }
+  .skip { display: none; }
+  body { background: none; }
 }

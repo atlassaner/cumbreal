@@ -1,6 +1,7 @@
 import './globals.css';
 import type { Metadata } from 'next';
 import { Besley, Figtree } from 'next/font/google';
+import { og } from '@/lib/meta';
 
 const besley = Besley({ subsets: ['latin'], weight: '500', variable: '--font-besley', display: 'swap' });
 const figtree = Figtree({ subsets: ['latin'], weight: ['400', '600'], variable: '--font-figtree', display: 'swap' });
@@ -12,14 +13,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://cumbreal.vercel.app'),
   title: 'Cumbreal: antes de la cumbre, prueba el camino',
   description,
-  openGraph: {
-    type: 'website',
-    locale: 'es_SV',
-    siteName: 'Cumbreal',
-    title: 'Cumbreal: antes de la cumbre, prueba el camino',
-    description,
-    images: [{ url: '/brand/landscapes/cumbreal-summit.webp', width: 1600, height: 893, alt: 'Montañas de papel recortado con un sendero hacia la cumbre' }],
-  },
+  openGraph: og('Cumbreal: antes de la cumbre, prueba el camino', description, '/'),
   twitter: { card: 'summary_large_image' },
 };
 
