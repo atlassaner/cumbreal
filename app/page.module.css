@@ -1,0 +1,12 @@
+.hero { padding-block: var(--space-xl) var(--space-2xl); }
+.grid { display: grid; gap: var(--space-xl); }
+.head { display: flex; flex-direction: column; min-width: 0; }
+.title { max-width: 11ch; font-size: var(--text-display); line-height: 1.04; }
+.lede { max-width: 30ch; margin-top: var(--space-lg); font-size: var(--text-lead); line-height: 1.45; }
+.cumbi { display: none; }
+@media (min-width: 60rem) {
+  .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); }
+  .head { grid-column: 1 / span 5; padding-top: var(--space-xs); }
+  .sheet { grid-column: 7 / span 6; }
+  .cumbi { display: block; align-self: flex-end; width: 240px; height: auto; margin-top: auto; padding-top: var(--space-xl); }
+}

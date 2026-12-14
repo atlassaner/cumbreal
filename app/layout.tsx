@@ -1,42 +1,40 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import { Inter, DM_Serif_Display } from 'next/font/google';
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-});
-const dmSerif = DM_Serif_Display({
-  subsets: ['latin'],
-  variable: '--font-dm-serif-display',
-  weight: ['400'],
-  display: 'swap',
-});
+import { Besley, Figtree } from 'next/font/google';
+
+const besley = Besley({ subsets: ['latin'], weight: '500', variable: '--font-besley', display: 'swap' });
+const figtree = Figtree({ subsets: ['latin'], weight: ['400', '600'], variable: '--font-figtree', display: 'swap' });
+
+const description =
+  'Responde 18 preguntas sobre actividades, mira qué rutas se parecen a tus intereses y elige un proyecto pequeño para empezar. Gratis y sin cuenta.';
+
 export const metadata: Metadata = {
-  title: 'Cumbreal — Tu progreso tiene un rumbo',
-  description:
-    'Cumbreal convierte lo que aprendes en evidencia de tus capacidades, descubre hacia dónde puedes llegar y te ayuda a construir tu trayectoria.',
+  metadataBase: new URL('https://cumbreal.vercel.app'),
+  title: 'Cumbreal: prueba antes de elegir',
+  description,
   openGraph: {
-    title: 'Cumbreal — Tu progreso tiene un rumbo',
-    description:
-      'Cumbreal convierte lo que aprendes en evidencia de tus capacidades, descubre hacia dónde puedes llegar y te ayuda a construir tu trayectoria.',
+    type: 'website',
+    locale: 'es_SV',
+    siteName: 'Cumbreal',
+    title: 'Cumbreal: prueba antes de elegir',
+    description,
+    images: [{ url: '/brand/landscapes/cumbreal-summit.webp', width: 1600, height: 893, alt: 'Montañas de papel recortado con un sendero hacia la cumbre' }],
   },
-  twitter: {
-    card: 'summary_large_image',
-  },
+  twitter: { card: 'summary_large_image' },
 };
-import { AuthProvider } from '@/lib/auth-context';
-import { ProgressProvider } from '@/lib/progress-context';
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${inter.variable} ${dmSerif.variable}`}>
-      <body className="font-sans antialiased bg-canvas text-ink">
-        <a href="#contenido" className="skip-link">
+    <html lang="es" className={`${besley.variable} ${figtree.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Marks JavaScript as on before first paint, so loading lines never show beside <noscript>. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
+      <body>
+        <a className="skip" href="#contenido">
           Saltar al contenido
         </a>
-        <AuthProvider>
-          <ProgressProvider>{children}</ProgressProvider>
-        </AuthProvider>
+        {children}
       </body>
     </html>
   );
