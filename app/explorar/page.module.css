@@ -1,4 +1,5 @@
 /* Hallmark · page styles of the build stamped in app/globals.css (theme: custom, brand lock) */
+/* Hallmark · dismissed 58 · the 38-word paragraph here is the <noscript> copy from rebuild/ux.md §7, shown only when JavaScript is off */
 .main { padding-block: var(--space-lg) var(--space-2xl); }
 .noscript { display: grid; gap: var(--space-md); max-width: 40rem; margin-inline: auto; }
 .title { font-size: var(--text-section); }

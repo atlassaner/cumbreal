@@ -1,0 +1,36 @@
+[
+ {
+  "shape": "the question first, then the climb (custom; nearest 03 Marquee Hero with a live form as the hero)",
+  "theme": "custom (brand lock: cream, field, ink, deep teal, one amber fill; Besley 500 + Figtree 400/600)",
+  "axes": "light/slab-serif/cool",
+  "hero": "question 1 of 18 live on a field-paper sheet cut as a volcano ridge (7 of 12 columns) planted in a paper-cut landscape band; headline 'Antes de la cumbre, prueba el camino.' on 5 columns; Cumbi curioso at the sheet edge",
+  "nav": "logo left, one text link right (hidden on /explorar)",
+  "footer": "summit: heading and links on a cream label over the Topography trial with a pause control; paper-cut summit image as fallback",
+  "imagery": "brand assets only: Cumbi poses, pitch30 far/mid/near layers composited into one ridge band, the paper-cut summit, the PaperCrumple slip rendered from HTML",
+  "photos": [],
+  "entry": "/ (also /explorar, /resultados)",
+  "fingerprint": {
+   "heading": "left-aligned Besley heads, section head left with list right on the routes",
+   "body": "one section per screen: trail of three stops, ruled list, split lists plus slip",
+   "divider": "one mirrored ridge cut into the field band; hairline rules in lists",
+   "buttons": "one amber filled primary a screen, typographic quiet buttons",
+   "images": "flat cut-paper layers, no shadows except the slip at 0.06",
+   "reveal": "one: the six score bars grow once on /resultados"
+  },
+  "sections": [
+   "hero (question 1)",
+   "three stretches",
+   "eight routes",
+   "lo que es y lo que no es",
+   "summit footer"
+  ],
+  "signature": "question 1 of 18 answerable in the hero, without JavaScript too",
+  "waived": [
+   "44a: custom hero runs to the landscape band at the screen's foot",
+   "44c: /resultados opens on a document title and the student's lead"
+  ],
+  "prompt": "Cumbreal Phase A rebuild: Spanish interest exploration for students 16-24 in El Salvador; /, /explorar, /resultados; browser storage only",
+  "date": "2026-12-14",
+  "mode": "build"
+ }
+]
