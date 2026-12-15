@@ -1,0 +1,5 @@
+/* Hallmark · page styles of the build stamped in app/globals.css (theme: custom, brand lock) */
+.main { display: grid; justify-items: start; align-content: start; gap: var(--space-md); min-height: 70svh; padding-block: var(--space-2xl) var(--section-gap-s); }
+.cumbi { width: 120px; height: auto; }
+.title { max-width: 18ch; font-size: var(--text-display-s); }
+.text { max-width: 46ch; font-size: var(--text-lead); }

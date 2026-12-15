@@ -25,8 +25,7 @@
   --color-error: oklch(51% 0.156 34);          /* #AD391F, 5.65:1 */
   --color-disabled: oklch(68.3% 0.024 233.6);  /* #8B9CA6, inactive controls only */
   --color-teal: oklch(55.3% 0.071 185.3);      /* #3B8078, large text and fills only */
-  /* The same two brand colours as hex, read at runtime by the WebGL trials (Topography, PaperCrumple), which parse hex only. */
-  --webgl-accent: #28697A;
+  /* The cream as hex, read at runtime by the PaperCrumple trial, which parses hex only. */
   --webgl-paper: #F7F4EC;
   --font-display: var(--font-besley), "Besley", ui-serif, Georgia, serif;
   --font-body: var(--font-figtree), "Figtree", ui-sans-serif, system-ui, sans-serif;

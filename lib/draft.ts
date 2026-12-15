@@ -41,6 +41,9 @@ export function readDraft(): { draft: Draft | null; corrupt: boolean } {
   return { draft, corrupt: !draft };
 }
 
+// Set by /explorar right before it opens /resultados: focus moves to the results heading after that action, never on a plain load.
+export const handoff = { focusResults: false };
+
 export const saveDraft = (answers: Answers, step: number) =>
   writeLocal(DRAFT_KEY, JSON.stringify({ version: DIAGNOSIS_VERSION, answers, step }));
 export const removeDraft = () => removeLocal(DRAFT_KEY);

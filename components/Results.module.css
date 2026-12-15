@@ -1,15 +1,21 @@
 /* Hallmark · component styles of the build stamped in app/globals.css (theme: custom, brand lock) */
-.page, .empty { display: grid; max-width: 65ch; margin-inline: auto; }
-.empty { gap: var(--space-md); justify-items: start; }
+/* One reading column on the container's left edge, like the logo and the footer, in every state. */
+.page { display: grid; max-width: 65ch; }
 .notice { max-width: 60ch; margin-bottom: var(--space-md); padding: var(--space-sm) var(--space-md); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-control); background: var(--color-paper-2); }
-.head { display: grid; gap: var(--space-md); }
-.h1 { font-size: var(--text-display-s); }
-.h1:focus { outline: none; }
-.h1:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+/* The heading and Cumbi are static; only .intro under them changes with the state. */
+.head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-md); align-items: start; }
+.h1 { grid-column: 1; grid-row: 1; font-size: var(--text-display-s); }
+.intro { position: relative; z-index: 1; grid-column: 1 / -1; min-width: 0; }
+/* No result yet: the state sits on the same ridge-cut field paper as the questions. */
+.empty { display: grid; justify-items: start; gap: var(--space-sm); margin: var(--space-lg) calc(-1 * var(--gutter)) 0; }
+.empty .lead { max-width: 46ch; margin-top: 0; }
+.empty strong { font-weight: 600; color: var(--color-ink); }
+.empty :global(.btn) { margin-top: var(--space-xs); }
 .lead { max-width: 52ch; margin-top: var(--space-sm); font-size: var(--text-lead); }
 .date { margin-top: var(--space-sm); color: var(--color-muted); }
-.cumbi { width: 112px; height: auto; }
+.cumbi { grid-column: 2; grid-row: 1; align-self: end; width: 88px; height: auto; }
 .section { padding-top: var(--section-gap-s); }
+.section, .again { max-width: 65ch; }
 .h2 { font-size: var(--text-section); }
 .h3 { margin-top: var(--space-lg); font-size: var(--text-title); }
 .caption { margin-top: var(--space-xs); color: var(--color-muted); }
@@ -48,9 +54,12 @@
 .ask { font-weight: 600; }
 
 @media (min-width: 60rem) {
-  .head { grid-template-columns: minmax(0, 1fr) auto; align-items: start; column-gap: var(--space-xl); }
-  .head > .notice { grid-column: 1 / -1; }
-  .cumbi { width: 160px; }
+  .page { max-width: 52rem; }
+  .head { column-gap: var(--space-xl); }
+  /* Static in every state, so it never moves. With no result yet it stands behind the sheet's cut edge, as in the hero;
+     with a result its feet sit right of the lead, which stops at 52ch. */
+  .cumbi { width: 160px; margin-bottom: calc(-1 * var(--space-2xl)); }
+  .empty { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .bar span { animation: none; }

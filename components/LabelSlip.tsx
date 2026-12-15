@@ -4,7 +4,11 @@ import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 import s from './LabelSlip.module.css';
 
-const PaperCrumple = dynamic(() => import('./PaperCrumple'), { ssr: false });
+// A chunk that fails to download (a dropped connection) leaves the static slip in place instead of Next's error screen.
+const PaperCrumple = dynamic(
+  () => import('./PaperCrumple').catch(() => ({ default: () => null }) as unknown as typeof import('./PaperCrumple')),
+  { ssr: false },
+);
 
 const SRC = '/brand/etiqueta.png';
 const ALT =
@@ -12,8 +16,9 @@ const ALT =
 const W = 280;
 const H = 360;
 
-// The slip is a static image first (and without JavaScript, WebGL or a mouse). `three` loads only when the
-// section nears the viewport on a fine pointer that can hold: on touch the hit area would trap page scrolling.
+// The slip is a static image first (and without JavaScript, WebGL or a mouse), and it stays under the canvas until
+// PaperCrumple reports data-status="ready". `three` loads only when the section nears the viewport on a fine pointer
+// that can hold: on touch the hit area would trap page scrolling.
 export default function LabelSlip() {
   const ref = useRef<HTMLDivElement>(null);
   const [paper, setPaper] = useState('');
@@ -39,7 +44,9 @@ export default function LabelSlip() {
   return (
     <figure className={s.slip}>
       <div ref={ref} className={s.stage}>
-        {live ? (
+        {/* eslint-disable-next-line @next/next/no-img-element -- a fixed 2x texture, also the WebGL fallback; images are unoptimized in this project. */}
+        <img className={s.still} src={SRC} alt={ALT} width={W} height={H} loading="lazy" decoding="async" />
+        {live && (
           <PaperCrumple
             src={SRC}
             alt={ALT}
@@ -51,14 +58,12 @@ export default function LabelSlip() {
             releaseBehavior="creased"
             paperColor={paper}
             shadowOpacity={0.06}
+            detail={32}
             onError={() => setState('error')}
             // TypeScript reads the .jsx props without defaults as required.
             onStateChange={undefined}
             style={undefined}
           />
-        ) : (
-          // eslint-disable-next-line @next/next/no-img-element -- a fixed 2x texture, also the WebGL fallback; images are unoptimized in this project.
-          <img className={s.still} src={SRC} alt={ALT} width={W} height={H} />
         )}
       </div>
       {/* Shown by CSS only once PaperCrumple reports data-status="ready", that is, after WebGL has loaded. */}
