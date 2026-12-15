@@ -11,10 +11,8 @@ export default function ResultsLink({ className }: { className?: string }) {
   const has = useSyncExternalStore(never, () => !!readResult().result, () => false);
   if (!has) return null;
   return (
-    <li>
-      <Link className={className} href="/resultados">
-        Ver mis resultados
-      </Link>
-    </li>
+    <Link className={className} href="/resultados">
+      Ver mis resultados
+    </Link>
   );
 }

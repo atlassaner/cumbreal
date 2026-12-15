@@ -8,7 +8,7 @@ import s from './page.module.css';
 const title = 'Tus resultados | Cumbreal';
 const description = 'Tus seis áreas de interés, las rutas que más se parecen a tus respuestas y un proyecto para empezar.';
 // Personal and empty to a crawler.
-export const metadata: Metadata = { title, description, robots: { index: false }, openGraph: og(title, description, '/resultados') };
+export const metadata: Metadata = { title, description, robots: { index: false }, alternates: { canonical: '/resultados' }, openGraph: og(title, description, '/resultados') };
 
 export default function ResultadosPage() {
   return (
@@ -17,13 +17,13 @@ export default function ResultadosPage() {
       <main id="contenido" className={`container ${s.main}`}>
         <Results />
         <noscript>
-          <section className={s.noscript}>
+          <div className={s.noscript}>
             <h1 className={s.title}>Activa JavaScript para ver tus resultados</h1>
             <p>Tus resultados están guardados en este navegador y se leen con JavaScript. Actívalo en la configuración y recarga la página.</p>
-            <Link className="link" href="/">
+            <Link className={`link ${s.tall}`} href="/">
               Volver al inicio
             </Link>
-          </section>
+          </div>
         </noscript>
       </main>
       <footer className={`container ${s.footer}`}>

@@ -1,25 +1,21 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import SiteHeader from '@/components/SiteHeader';
 import HeroQuestion from '@/components/HeroQuestion';
 import LabelSlip from '@/components/LabelSlip';
 import ResultsLink from '@/components/ResultsLink';
-import SummitBackdrop from '@/components/SummitBackdrop';
 import { PATHWAYS } from '@/lib/pathways';
 import s from './page.module.css';
 
+// The title, description and Open Graph come from the layout; a canonical there would also land on the 404.
+export const metadata: Metadata = { alternates: { canonical: '/' } };
+
+// The three stops under "18 preguntas, un proyecto, una hoja." (rebuild/ux.md §6.3), trimmed so no screen passes about 80 words.
 const STRETCHES = [
-  {
-    pose: 'curioso',
-    title: 'Explora tus intereses',
-    text: '18 preguntas sobre actividades, una por pantalla. Al final ves tus seis áreas de interés.',
-  },
-  { pose: 'explorando', title: 'Prueba un proyecto pequeño', text: 'Cada ruta propone uno, con una idea de qué guardar como evidencia.' },
-  {
-    pose: 'leyendo',
-    title: 'Anota lo que aprendes',
-    text: 'Imprime tu hoja, escribe qué hiciste y qué descubriste, y llévala a tu orientador.',
-  },
+  { pose: 'curioso', title: 'Explora tus intereses', text: 'Una pregunta por pantalla. Al final ves tus seis áreas.' },
+  { pose: 'explorando', title: 'Prueba un proyecto pequeño', text: 'Cada ruta propone uno y qué guardar como evidencia.' },
+  { pose: 'leyendo', title: 'Lleva tu hoja a tu orientador', text: 'Imprímela y anota qué hiciste y qué descubriste.' },
 ];
 
 // The home's one line per route: eight words or fewer, about 80 words for the list (orchestrator decision 2, recorded in rebuild/ux.md §6.4).
@@ -69,17 +65,20 @@ export default function Home() {
           />
         </section>
 
-        <section className={s.section} aria-labelledby="recorrido">
+        <section className={`${s.section} ${s.recorrido}`} aria-labelledby="recorrido">
           <div className="container">
             <h2 id="recorrido" className={s.h2}>
-              Tu recorrido se construye haciendo.
+              18 preguntas, un proyecto, una hoja.
             </h2>
-            <ol className={s.trail}>
+            {/* The climb: each stop stands a step higher on the same field paper the routes are printed on. */}
+            <ol className={s.climb}>
               {STRETCHES.map((st) => (
                 <li key={st.pose} className={s.stop}>
-                  <Image className={s.marker} src={`/brand/cumbi/${st.pose}.svg`} width={96} height={96} alt="" />
-                  <h3 className={s.h3}>{st.title}</h3>
-                  <p className={s.stopText}>{st.text}</p>
+                  <Image className={s.marker} src={`/brand/cumbi/${st.pose}.svg`} width={120} height={120} alt="" />
+                  <div className={s.ledge}>
+                    <h3 className={s.h3}>{st.title}</h3>
+                    <p className={s.stopText}>{st.text}</p>
+                  </div>
                 </li>
               ))}
             </ol>
@@ -91,7 +90,7 @@ export default function Home() {
             {/* The intro line is the cut rebuild/ux.md §6.4 names, made to keep this screen under the 95-word budget. */}
             <div className={`container ${s.routesGrid}`}>
               <h2 id="rutas" className={s.h2}>
-                Hay más de una forma de llegar.
+                Ocho rutas para probar en pequeño.
               </h2>
               <ul className={s.routes}>
                 {PATHWAYS.map((p) => (
@@ -107,7 +106,7 @@ export default function Home() {
           <section className={s.section} aria-labelledby="que-es">
             <div className={`container ${s.what}`}>
               <h2 id="que-es" className={`${s.h2} ${s.whatTitle}`}>
-                Lo que es y lo que no es
+                Lo que es y lo que no es.
               </h2>
               <div className={s.es}>
                 <h3 className={s.h3}>Es</h3>
@@ -129,8 +128,7 @@ export default function Home() {
                 <LabelSlip />
               </div>
               <p className={s.label}>
-                Siempre hay alguien con una etiqueta lista: «eres de números», «eres de letras». Aquí recibes un punto de partida, no una
-                etiqueta. Tus intereses pueden cambiar, y puedes volver a responder cuando quieras.
+                Aquí no hay etiquetas: tus intereses pueden cambiar.
               </p>
             </div>
           </section>
@@ -139,27 +137,27 @@ export default function Home() {
 
       <footer className={s.summit} aria-labelledby="cumbre">
         <div className={`container ${s.summitText}`}>
-          <div className={s.plate}>
-            <h2 id="cumbre" className={s.h2}>
-              Empieza por una pregunta.
-            </h2>
-            <ul className={s.footLinks}>
-              <li>
-                <Link className="link" href="/explorar">
-                  Ir a la exploración
-                </Link>
-              </li>
-              <ResultsLink className="link" />
-              <li>
-                <a className="link" href="mailto:cumbreal.cc@gmail.com">
-                  Escríbenos: cumbreal.cc@gmail.com
-                </a>
-              </li>
-            </ul>
-            <p className={s.small}>Cumbreal es un prototipo para estudiantes de El Salvador.</p>
-          </div>
+          <h2 id="cumbre" className={s.h2}>
+            Empieza por una pregunta.
+          </h2>
+          <p className={s.close}>
+            <Link className="btn" href="/explorar">
+              Ir a la exploración
+            </Link>
+            <ResultsLink className={`link ${s.tall}`} />
+          </p>
+          <p>
+            <a className={`link ${s.tall}`} href="mailto:cumbreal.cc@gmail.com">
+              Escríbenos: cumbreal.cc@gmail.com
+            </a>
+          </p>
+          <p className={s.small}>Cumbreal es un prototipo para estudiantes de El Salvador.</p>
         </div>
-        <SummitBackdrop />
+        {/* The paper-cut summit: behind the text on wide screens, under it on phones. Never in the first screen, so it loads lazily. */}
+        <picture className={s.backdrop}>
+          <source media="(max-width: 40rem)" srcSet="/brand/landscapes/cumbreal-summit-mobile.webp" width={960} height={536} />
+          <img src="/brand/landscapes/cumbreal-summit.webp" width={1600} height={893} alt="" loading="lazy" decoding="async" />
+        </picture>
       </footer>
     </>
   );

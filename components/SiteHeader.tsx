@@ -7,7 +7,7 @@ export default function SiteHeader({ explore = true }: { explore?: boolean }) {
   return (
     <header className={s.header}>
       <div className={`container ${s.bar}`}>
-        <Link className={s.logo} href="/" aria-label="Cumbreal, inicio">
+        <Link className={s.logo} href="/" prefetch={false} aria-label="Cumbreal, inicio">
           <Image src="/brand/cumbreal-logo-64.webp" width={180} height={32} alt="Cumbreal" loading="eager" />
         </Link>
         {explore && (

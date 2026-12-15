@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { createDiagnosis, type DiagnosisResult } from '@/lib/diagnosis';
-import { answeredCount, readDraft, readResult, TOTAL } from '@/lib/draft';
+import { answeredCount, handoff, readDraft, readResult, TOTAL } from '@/lib/draft';
 import { PATHWAYS } from '@/lib/pathways';
 import { listEs, points, routeGroups, scoreOrder, type RouteItem } from '@/lib/results';
 import { DIMENSIONS, HOLLAND_TYPES } from '@/lib/riasec';
@@ -43,13 +43,14 @@ export default function Results() {
   useEffect(() => {
     const { result, unreadable } = readResult();
     const { draft } = readDraft();
-    focusNext.current = 'h1';
+    // Focus moves only when the student arrives by finishing the questions; a plain load leaves it where the browser puts it.
+    if (handoff.focusResults) focusNext.current = 'h1';
+    handoff.focusResults = false;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- storage exists only in the browser; reading it during render would mismatch the server HTML.
     setStorageOk(storageWorks());
     setView(result ? { kind: 'result', r: result } : { kind: 'empty', draft: draft ? answeredCount(draft.answers) : 0, unreadable, deleted: false });
   }, []);
 
-  // The target is kept until it exists: on the first commit the heading is not rendered yet.
   useEffect(() => {
     const t = focusNext.current;
     const el = t && { h1: h1Ref, trigger: triggerRef, keep: keepRef }[t].current;
@@ -58,66 +59,14 @@ export default function Results() {
     el.focus();
   });
 
-  const blocked = !storageOk && (
-    <p role="status" className={s.notice}>
-      Este navegador no deja guardar datos. Si cierras o recargas la página, se pierde este resultado. Imprime tu hoja o toma capturas antes de salir.
-    </p>
-  );
-
-  if (!view)
-    return (
-      <p role="status" className="js-only q-note">
-        Abriendo tus resultados…
-      </p>
-    );
-
-  if (view.kind === 'empty')
-    return (
-      <section className={s.empty}>
-        {blocked}
-        {view.unreadable && (
-          <p role="status" className={s.notice}>
-            No pudimos leer el resultado guardado en este dispositivo. Puedes responder otra vez.
-          </p>
-        )}
-        {view.deleted && (
-          <p role="status" className={s.notice}>
-            Borramos tus datos de este dispositivo.
-          </p>
-        )}
-        <h1 ref={h1Ref} tabIndex={-1} className={s.h1}>
-          Todavía no hay resultados aquí
-        </h1>
-        {view.draft > 0 ? (
-          <>
-            <p className={s.lead}>
-              Tienes una exploración a medias: llevas {view.draft} de {TOTAL}.
-            </p>
-            <Link className="btn" href="/explorar">
-              Continúa donde quedaste
-            </Link>
-          </>
-        ) : (
-          <>
-            <p className={s.lead}>
-              Los resultados se guardan solo en el navegador donde respondiste. Si respondiste en otro teléfono o borraste tus datos, no aparecen aquí.
-            </p>
-            <Link className="btn" href="/explorar">
-              Empezar la exploración
-            </Link>
-          </>
-        )}
-      </section>
-    );
-
-  const r = view.r;
-  const ranked = r.status === 'differentiated';
-  const order = scoreOrder(r);
-  const { matched, rest } = routeGroups(r);
-  const chosen = PATHWAYS.find((p) => p.id === r.selectedPathwayId);
+  const r = view?.kind === 'result' ? view.r : null;
+  const ranked = r?.status === 'differentiated';
+  const order = r ? scoreOrder(r) : [];
+  const { matched, rest } = r ? routeGroups(r) : { matched: [], rest: [] };
+  const chosen = PATHWAYS.find((p) => p.id === r?.selectedPathwayId);
 
   function choose(id: string) {
-    const next = createDiagnosis(r.answers, id, r.completedAt);
+    const next = createDiagnosis(r!.answers, id, r!.completedAt);
     setSaved(writeLocal(GUEST_DIAGNOSIS_KEY, JSON.stringify(next)) ? 'saved' : 'memory');
     setView({ kind: 'result', r: next });
   }
@@ -138,7 +87,7 @@ export default function Results() {
     const id = `p-${item.pathway.id}`;
     return (
       <div className={s.option} key={id}>
-        <input type="radio" name="proyecto" id={id} value={item.pathway.id} checked={r.selectedPathwayId === item.pathway.id} onChange={() => choose(item.pathway.id)} aria-describedby={`${id}-d`} />
+        <input type="radio" name="proyecto" id={id} value={item.pathway.id} checked={r?.selectedPathwayId === item.pathway.id} onChange={() => choose(item.pathway.id)} aria-describedby={`${id}-d`} />
         <label htmlFor={id}>{item.pathway.title}</label>
         <div id={`${id}-d`} className={s.optionText}>
           {item.why && <p>{item.why}</p>}
@@ -148,156 +97,209 @@ export default function Results() {
     );
   };
 
+  // The heading and Cumbi are in the server HTML for every state, so the largest text paints before hydration and
+  // nothing above the fold moves when the state is read. Hidden without JavaScript, where <noscript> speaks.
   return (
     <>
-      <article className={s.page}>
+      <article className={`js-only ${s.page}`}>
         <header className={s.head}>
-          {blocked}
-          <div>
-            <h1 ref={h1Ref} tabIndex={-1} className={s.h1}>
-              Tu exploración de intereses
-            </h1>
-            <p className={s.lead}>{lead(r)}</p>
-            {ranked && <p className={s.lead}>Describe tus intereses de hoy. No mide tu capacidad ni decide por ti.</p>}
-            {ranked && r.tied && (
-              <p className={s.notice}>
-                Algunas de tus áreas más altas quedaron empatadas. Entre ellas seguimos un orden fijo (Realista, Investigador, Artístico, Social, Emprendedor, Convencional), no una preferencia tuya.
+          <h1 ref={h1Ref} tabIndex={-1} className={s.h1}>
+            Tu exploración de intereses
+          </h1>
+          <Image className={s.cumbi} src="/brand/cumbi/leyendo.svg" width={160} height={160} alt="Cumbi leyendo un libro" loading="eager" />
+          <div className={s.intro}>
+            {!view && (
+              <p role="status" className="q-note">
+                Abriendo tus resultados…
               </p>
             )}
-            <p className={s.date}>Respondiste el {date(r.completedAt)}.</p>
+            {!storageOk && (
+              <p role="status" className={s.notice}>
+                Este navegador no deja guardar datos. Si cierras o recargas la página, se pierde este resultado. Imprime tu hoja o toma capturas antes de salir.
+              </p>
+            )}
+            {view?.kind === 'empty' && (
+              <div className={`sheet ${s.empty}`}>
+                {view.unreadable && (
+                  <p role="status" className={s.notice}>
+                    No pudimos leer el resultado guardado en este dispositivo. Puedes responder otra vez.
+                  </p>
+                )}
+                {view.deleted && (
+                  <p role="status" className={s.notice}>
+                    Borramos tus datos de este dispositivo.
+                  </p>
+                )}
+                {/* One block under the page heading: the state in bold, then what to do (Hallmark: headline, one sentence, action). */}
+                {view.draft > 0 ? (
+                  <>
+                    <p className={s.lead}>
+                      <strong>Todavía no hay resultados aquí.</strong> Tienes una exploración a medias: llevas {view.draft} de {TOTAL}.
+                    </p>
+                    <Link className="btn" href="/explorar">
+                      Continúa donde quedaste
+                    </Link>
+                  </>
+                ) : (
+                  <>
+                    <p className={s.lead}>
+                      <strong>Todavía no hay resultados aquí.</strong> Los resultados se guardan solo en el navegador donde respondiste. Si respondiste en otro teléfono o borraste tus datos, no aparecen aquí.
+                    </p>
+                    <Link className="btn" href="/explorar">
+                      Empezar la exploración
+                    </Link>
+                  </>
+                )}
+              </div>
+            )}
+            {r && (
+              <>
+                <p className={s.lead}>{lead(r)}</p>
+                {ranked && <p className={s.lead}>Describe tus intereses de hoy. No mide tu capacidad ni decide por ti.</p>}
+                {ranked && r.tied && (
+                  <p className={s.notice}>
+                    Algunas de tus áreas más altas quedaron empatadas. Entre ellas seguimos un orden fijo (Realista, Investigador, Artístico, Social, Emprendedor, Convencional), no una preferencia tuya.
+                  </p>
+                )}
+                <p className={s.date}>Respondiste el {date(r.completedAt)}.</p>
+              </>
+            )}
           </div>
-          <Image className={s.cumbi} src="/brand/cumbi/leyendo.svg" width={160} height={160} alt="Cumbi leyendo un libro" />
         </header>
 
-        <section className={s.section} aria-labelledby="areas">
-          <h2 id="areas" className={s.h2}>
-            Tus seis áreas
-          </h2>
-          <p className={s.caption}>Puntos de 0 a 12 en cada área.</p>
-          <ul className={s.scores}>
-            {order.map((d) => {
-              const p = points(r.vector[DIMENSIONS.indexOf(d)]);
-              return (
-                <li key={d}>
-                  <p className={s.area}>
-                    <span>{HOLLAND_TYPES[d].name}</span>
-                    <span className="num">{p} de 12</span>
-                  </p>
-                  <div className={s.bar} aria-hidden="true">
-                    <span style={{ '--p': p / 12 } as CSSProperties} />
-                  </div>
-                  <p className={s.desc}>{HOLLAND_TYPES[d].description}</p>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
+        {r && (
+          <>
+            <section className={s.section} aria-labelledby="areas">
+              <h2 id="areas" className={s.h2}>
+                Tus seis áreas
+              </h2>
+              <p className={s.caption}>Puntos de 0 a 12 en cada área.</p>
+              <ul className={s.scores}>
+                {order.map((d) => {
+                  const p = points(r.vector[DIMENSIONS.indexOf(d)]);
+                  return (
+                    <li key={d}>
+                      <p className={s.area}>
+                        <span>{HOLLAND_TYPES[d].name}</span>
+                        <span className="num">{p} de 12</span>
+                      </p>
+                      <div className={s.bar} aria-hidden="true">
+                        <span style={{ '--p': p / 12 } as CSSProperties} />
+                      </div>
+                      <p className={s.desc}>{HOLLAND_TYPES[d].description}</p>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
 
-        <section className={s.section} aria-labelledby="rutas">
-          <h2 id="rutas" className={s.h2}>
-            {ranked ? 'Rutas que se parecen a tus respuestas' : 'Las ocho rutas'}
-          </h2>
-          <p className={s.caption}>
-            {ranked
-              ? 'Ordenadas por parecido. El parecido no es una probabilidad de éxito ni de empleo.'
-              : 'Sin orden, porque tus respuestas no muestran una preferencia clara. Elige el proyecto que te dé curiosidad.'}
-          </p>
-          <fieldset className={s.picks}>
-            <legend className={s.legend}>Elige un proyecto para empezar</legend>
-            <p role="status" className={s.saved}>
-              {saved === 'saved' && 'Guardado en este dispositivo.'}
-              {saved === 'memory' && 'Elegido. No se pudo guardar en este dispositivo.'}
-            </p>
-            <div className={s.options}>{matched.map(option)}</div>
-            {ranked && <h3 className={s.h3}>Las otras rutas</h3>}
-            <div className={s.options}>{rest.map(option)}</div>
-          </fieldset>
-        </section>
-
-        <section className={s.section} aria-labelledby="proyecto">
-          <h2 id="proyecto" className={s.h2}>
-            Tu proyecto para empezar
-          </h2>
-          {chosen ? (
-            <>
-              <h3 className={s.h3}>{chosen.title}</h3>
-              <p className={s.body}>{chosen.starterProject}</p>
-              <p className={s.body}>Qué guardar como evidencia: {chosen.evidence}</p>
-            </>
-          ) : (
-            <p className={s.body}>Todavía no elegiste un proyecto. Elige uno arriba.</p>
-          )}
-        </section>
-
-        <section className={s.section} aria-labelledby="imprimir">
-          <h2 id="imprimir" className={s.h2}>
-            Llévalo a tu orientador
-          </h2>
-          <p className={s.body}>Imprime una hoja con tus seis áreas, tus rutas y tu proyecto, con espacio para anotar lo que aprendas. También puedes guardarla como PDF.</p>
-          <button type="button" className={`btn ${s.print}`} onClick={() => window.print()}>
-            Imprimir mi hoja
-          </button>
-          <p className="q-note">¿No se abre la impresión? Toma capturas de esta página.</p>
-        </section>
-
-        <section className={s.section} aria-labelledby="calculo">
-          <h2 id="calculo" className={s.h2}>
-            Cómo se calculó
-          </h2>
-          <p className={s.body}>
-            Respondiste 18 actividades, tres por cada área. Cada respuesta vale de 0 (Me desagrada mucho) a 4 (Me entusiasma mucho), así que cada área va de 0 a 12.
-          </p>
-          <p className={s.body}>
-            Luego comparamos tus seis puntos con el perfil de cada una de las 8 rutas (similitud coseno). Esos perfiles son una propuesta editorial. Si ninguna área pasa de 6 o todas quedan iguales, no ordenamos las rutas.
-          </p>
-          <p className={s.body}>
-            Estas 18 preguntas no tienen validación psicométrica. Para otra mirada, prueba el{' '}
-            <a className="link" href="https://onetinterestprofiler.org/es/">
-              Perfil de intereses O*NET en español
-            </a>
-            : 30 preguntas, en otro sitio y con información de Estados Unidos. No le enviamos tus respuestas.
-          </p>
-        </section>
-
-        <div className={s.again}>
-          <p>
-            <Link className={`link ${s.tall}`} href="/explorar">
-              Responder otra vez
-            </Link>
-          </p>
-          <p className="q-note">Tus respuestas y tu resultado se guardan solo en este navegador.</p>
-          {!confirming ? (
-            <button
-              ref={triggerRef}
-              type="button"
-              className="btn-quiet"
-              onClick={() => {
-                focusNext.current = 'keep';
-                setConfirming(true);
-              }}
-            >
-              Borrar mis datos de este dispositivo
-            </button>
-          ) : (
-            <div className="confirm" role="group" aria-labelledby="d-confirm" aria-describedby="d-detail" onKeyDown={(e) => e.key === 'Escape' && keep()}>
-              <p id="d-confirm" className={s.ask}>
-                ¿Borrar tus datos de este dispositivo?
+            <section className={s.section} aria-labelledby="rutas">
+              <h2 id="rutas" className={s.h2}>
+                {ranked ? 'Rutas que se parecen a tus respuestas' : 'Las ocho rutas'}
+              </h2>
+              <p className={s.caption}>
+                {ranked
+                  ? 'Ordenadas por parecido. El parecido no es una probabilidad de éxito ni de empleo.'
+                  : 'Sin orden, porque tus respuestas no muestran una preferencia clara. Elige el proyecto que te dé curiosidad.'}
               </p>
-              <p id="d-detail">Se borran tus respuestas, tu resultado y el proyecto que elegiste. No se puede deshacer.</p>
-              <div className="confirm-actions">
-                <button type="button" className="btn-quiet" onClick={erase}>
-                  Borrar mis datos
+              <fieldset className={s.picks}>
+                <legend className={s.legend}>Elige un proyecto para empezar</legend>
+                <p role="status" className={s.saved}>
+                  {saved === 'saved' && 'Guardado en este dispositivo.'}
+                  {saved === 'memory' && 'Elegido. No se pudo guardar en este dispositivo.'}
+                </p>
+                <div className={s.options}>{matched.map(option)}</div>
+                {ranked && <h3 className={s.h3}>Las otras rutas</h3>}
+                <div className={s.options}>{rest.map(option)}</div>
+              </fieldset>
+            </section>
+
+            <section className={s.section} aria-labelledby="proyecto">
+              <h2 id="proyecto" className={s.h2}>
+                Tu proyecto para empezar
+              </h2>
+              {chosen ? (
+                <>
+                  <h3 className={s.h3}>{chosen.title}</h3>
+                  <p className={s.body}>{chosen.starterProject}</p>
+                  <p className={s.body}>Qué guardar como evidencia: {chosen.evidence}</p>
+                </>
+              ) : (
+                <p className={s.body}>Todavía no elegiste un proyecto. Elige uno arriba.</p>
+              )}
+            </section>
+
+            <section className={s.section} aria-labelledby="imprimir">
+              <h2 id="imprimir" className={s.h2}>
+                Llévalo a tu orientador
+              </h2>
+              <p className={s.body}>Imprime una hoja con tus seis áreas, tus rutas y tu proyecto, con espacio para anotar lo que aprendas. También puedes guardarla como PDF.</p>
+              <button type="button" className={`btn ${s.print}`} onClick={() => window.print()}>
+                Imprimir mi hoja
+              </button>
+              <p className="q-note">¿No se abre la impresión? Toma capturas de esta página.</p>
+            </section>
+
+            <section className={s.section} aria-labelledby="calculo">
+              <h2 id="calculo" className={s.h2}>
+                Cómo se calculó
+              </h2>
+              <p className={s.body}>
+                Respondiste 18 actividades, tres por cada área. Cada respuesta vale de 0 (Me desagrada mucho) a 4 (Me entusiasma mucho), así que cada área va de 0 a 12.
+              </p>
+              <p className={s.body}>
+                Luego comparamos tus seis puntos con el perfil de cada una de las 8 rutas (similitud coseno). Esos perfiles son una propuesta editorial. Si ninguna área pasa de 6 o todas quedan iguales, no ordenamos las rutas.
+              </p>
+              <p className={s.body}>
+                Estas 18 preguntas no tienen validación psicométrica. Para otra mirada, prueba el{' '}
+                <a className="link" href="https://onetinterestprofiler.org/es/">
+                  Perfil de intereses O*NET en español
+                </a>
+                : 30 preguntas, en otro sitio y con información de Estados Unidos. No le enviamos tus respuestas.
+              </p>
+            </section>
+
+            <div className={s.again}>
+              <p>
+                <Link className={`link ${s.tall}`} href="/explorar">
+                  Responder otra vez
+                </Link>
+              </p>
+              <p className="q-note">Tus respuestas y tu resultado se guardan solo en este navegador.</p>
+              {!confirming ? (
+                <button
+                  ref={triggerRef}
+                  type="button"
+                  className="btn-quiet"
+                  onClick={() => {
+                    focusNext.current = 'keep';
+                    setConfirming(true);
+                  }}
+                >
+                  Borrar mis datos de este dispositivo
                 </button>
-                <button ref={keepRef} type="button" className="btn-quiet" onClick={keep}>
-                  Conservar mis datos
-                </button>
-              </div>
+              ) : (
+                <div className="confirm" role="group" aria-labelledby="d-confirm" aria-describedby="d-detail" onKeyDown={(e) => e.key === 'Escape' && keep()}>
+                  <p id="d-confirm" className={s.ask}>
+                    ¿Borrar tus datos de este dispositivo?
+                  </p>
+                  <p id="d-detail">Se borran tus respuestas, tu resultado y el proyecto que elegiste. No se puede deshacer.</p>
+                  <div className="confirm-actions">
+                    <button type="button" className="btn-quiet" onClick={erase}>
+                      Borrar mis datos
+                    </button>
+                    <button ref={keepRef} type="button" className="btn-quiet" onClick={keep}>
+                      Conservar mis datos
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
-          )}
-        </div>
+          </>
+        )}
       </article>
 
-      <PrintSheet r={r} matched={matched} order={order} />
+      {r && <PrintSheet r={r} matched={matched} order={order} />}
     </>
   );
 }

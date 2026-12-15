@@ -2,6 +2,9 @@
 .slip { margin: 0; }
 .stage { position: relative; height: 420px; }
 .still { position: absolute; top: 50%; left: 50%; width: 280px; height: auto; transform: translate(-50%, -50%) rotate(-3deg); }
+/* The static slip is the only image until the canvas is ready; PaperCrumple's own loading copy would be a second one. */
+.stage :global(.paper-crumple-fallback) { display: none; }
+.stage:has([data-status="ready"]) .still { visibility: hidden; }
 .hint { visibility: hidden; margin-top: var(--space-xs); text-align: center; color: var(--color-muted); font-size: var(--text-sm); }
 .slip:has([data-status="ready"]) .hint { visibility: visible; }
 /* The registry removes the hit button's outline with !important; the crumple works by keyboard, so it gets the house ring back. */

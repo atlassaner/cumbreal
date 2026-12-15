@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { createDiagnosis, QUESTIONS, type Answers } from '@/lib/diagnosis';
-import { answeredCount, bootExplorar, readResult, removeDraft, saveDraft, TOTAL } from '@/lib/draft';
+import { answeredCount, bootExplorar, handoff, readResult, removeDraft, saveDraft, TOTAL } from '@/lib/draft';
 import { GUEST_DIAGNOSIS_KEY, storageWorks, writeLocal } from '@/lib/storage';
 import Likert from './Likert';
 import s from './Explorer.module.css';
@@ -33,7 +33,6 @@ export default function Explorer() {
     const storageOk = storageWorks();
     const b = bootExplorar(location.search);
     if (b.cleanUrl) history.replaceState(null, '', '/explorar');
-    focusNext.current = 'h1';
     // eslint-disable-next-line react-hooks/set-state-in-effect -- storage and the URL exist only in the browser; reading them during render would mismatch the server HTML.
     setAnswers(b.answers);
     setStep(b.step);
@@ -43,11 +42,20 @@ export default function Explorer() {
   }, []);
 
   useEffect(() => {
-    if (boot) document.title = `Pregunta ${step} de ${TOTAL} | Cumbreal`;
+    if (!boot) return;
+    const want = `Pregunta ${step} de ${TOTAL} | Cumbreal`;
+    const set = () => {
+      if (location.pathname === '/explorar' && document.title !== want) document.title = want;
+    };
+    set();
+    // On a direct load Next hydrates its metadata <title> after this effect and puts the static title back.
+    const mo = new MutationObserver(set);
+    mo.observe(document.head, { subtree: true, childList: true, characterData: true });
+    return () => mo.disconnect();
   }, [boot, step]);
 
-  // Focus lands after the render that changed the screen: the heading on a question change, so it is read first.
-  // The target is kept until it exists: on the first commit the question is not rendered yet.
+  // Focus lands after the render that an action changed: the heading on a question change, so it is read first.
+  // A plain page load moves nothing; the live region announces the question instead.
   useEffect(() => {
     const t = focusNext.current;
     const el = t === 'radio' ? formRef.current?.querySelector<HTMLInputElement>('input[type="radio"]') : t && { h1: h1Ref, trigger: triggerRef, keep: keepRef }[t].current;
@@ -96,6 +104,7 @@ export default function Explorer() {
     }
     writeLocal(GUEST_DIAGNOSIS_KEY, JSON.stringify(result));
     removeDraft();
+    handoff.focusResults = true;
     setBusy(true);
     router.push('/resultados');
   }
@@ -126,11 +135,6 @@ export default function Explorer() {
     <div className={s.wrap}>
       <Image className={s.cumbi} src="/brand/cumbi/curioso.svg" width={160} height={160} alt="Cumbi curioso, con un signo de pregunta" loading="eager" />
       <div className={s.col}>
-        {!boot && (
-          <p role="status" className="js-only q-note">
-            Preparando tu exploración…
-          </p>
-        )}
         {boot && !boot.storageOk && (
           <p role="status" className={s.notice}>
             Este navegador no deja guardar datos, por ejemplo en algunos modos privados. Puedes responder igual, pero si cierras o recargas la página se pierden tus respuestas.
@@ -146,87 +150,85 @@ export default function Explorer() {
             No pudimos guardar tu última respuesta en este dispositivo. Sigue en pantalla, pero se pierde si cierras o recargas la página.
           </p>
         )}
-        {/* Present and empty in the server HTML, so its first fill is announced. */}
-        <p id="q-live" aria-live="polite" className={`q-progress ${s.live}`}>
-          {boot && resumed && <span className={s.line}>Continúa donde quedaste.</span>}
-          {boot && (
+        {/* Question 1 is in the server HTML, so it paints before hydration (hidden without JavaScript, where <noscript> speaks).
+            The live region starts at "Pregunta 1 de 18"; a resumed or ?q1 load changes it, and that change is announced. */}
+        <div className="js-only">
+          <p id="q-live" aria-live="polite" className={`q-progress ${s.live}`}>
+            {resumed && <span className={s.line}>Continúa donde quedaste.</span>}
             <span className={s.line}>
               Pregunta {step} de {TOTAL}
             </span>
-          )}
-        </p>
-        {boot && (
-          <>
-            <progress className={s.progress} max={TOTAL} value={step} aria-hidden="true" />
-            <form ref={formRef} className={`sheet ${s.form}`} onSubmit={submit} noValidate>
-              <fieldset
-                key={qid}
-                aria-describedby={problem ? 'q-error' : undefined}
-                data-error={problem?.kind === 'pick' || undefined}
-                onKeyDown={enterSubmits}
-              >
-                <legend>
-                  <span className="q-prompt">¿Cuánto te gustaría hacer esto, aunque aún no sepas cómo?</span>
-                  <h1 ref={h1Ref} tabIndex={-1} className={`q-activity ${s.h1}`}>
-                    {QUESTIONS[step - 1].text}
-                  </h1>
-                </legend>
-                <Likert name={qid} idPrefix={`q${step}`} value={answers[qid] ?? 0} onPick={pick} />
-                <p id="q-error" role="alert" className="q-error">
-                  {problem?.kind === 'pick' && 'Elige una respuesta para seguir.'}
-                  {problem?.kind === 'missing' && `Falta responder la pregunta ${problem.m}.`}
-                </p>
-                {problem?.kind === 'missing' && (
-                  <button type="button" className="btn-quiet" onClick={() => go(problem.m)}>
-                    Ir a la pregunta {problem.m}
-                  </button>
-                )}
-              </fieldset>
-              <div className={s.actions}>
-                <button type="submit" className="btn" aria-busy={busy || undefined}>
-                  {step === TOTAL ? 'Ver mis resultados' : 'Siguiente'}
-                </button>
-                {step > 1 && (
-                  <button type="button" className="btn-quiet" onClick={() => go(step - 1)}>
-                    Anterior
-                  </button>
-                )}
-              </div>
-            </form>
-            <div className={s.notes}>
-              <div>
-                <p className="q-note">Tus respuestas se guardan solo en este dispositivo.</p>
-                {boot.hasResult && <p className="q-note">Tus resultados anteriores se guardan hasta que termines.</p>}
-              </div>
-              {count > 0 && !confirming && (
-                <button
-                  ref={triggerRef}
-                  type="button"
-                  className="btn-quiet"
-                  onClick={() => {
-                    focusNext.current = 'keep';
-                    setConfirming(true);
-                  }}
-                >
-                  Empezar de nuevo
+          </p>
+          <progress className={s.progress} max={TOTAL} value={step} aria-hidden="true" />
+          {/* Before hydration a submit still works: question 1 goes out as ?q1, as from the home form. */}
+          <form ref={formRef} method="get" action="/explorar" className={`sheet ${s.form}`} onSubmit={submit} noValidate>
+            <fieldset
+              key={qid}
+              aria-describedby={problem ? 'q-error' : undefined}
+              data-error={problem?.kind === 'pick' || undefined}
+              onKeyDown={enterSubmits}
+            >
+              <legend>
+                <span className="q-prompt">¿Cuánto te gustaría hacer esto, aunque aún no sepas cómo?</span>
+                <h1 ref={h1Ref} tabIndex={-1} className="q-activity">
+                  {QUESTIONS[step - 1].text}
+                </h1>
+              </legend>
+              <Likert name={`q${step}`} idPrefix={`q${step}`} value={answers[qid] ?? 0} onPick={pick} />
+              <p id="q-error" role="alert" className="q-error">
+                {problem?.kind === 'pick' && 'Elige una respuesta para seguir.'}
+                {problem?.kind === 'missing' && `Falta responder la pregunta ${problem.m}.`}
+              </p>
+              {problem?.kind === 'missing' && (
+                <button type="button" className="btn-quiet" onClick={() => go(problem.m)}>
+                  Ir a la pregunta {problem.m}
                 </button>
               )}
-              {confirming && (
-                <div className="confirm" role="group" aria-labelledby="x-confirm" onKeyDown={(e) => e.key === 'Escape' && keep()}>
-                  <p id="x-confirm">{count === 1 ? '¿Borrar tu respuesta y empezar de nuevo?' : `¿Borrar tus ${count} respuestas y empezar de nuevo?`}</p>
-                  <div className="confirm-actions">
-                    <button type="button" className="btn-quiet" onClick={startOver}>
-                      Borrar y empezar de nuevo
-                    </button>
-                    <button ref={keepRef} type="button" className="btn-quiet" onClick={keep}>
-                      Conservar mis respuestas
-                    </button>
-                  </div>
-                </div>
+            </fieldset>
+            <div className={s.actions}>
+              <button type="submit" className="btn" aria-busy={busy || undefined}>
+                {step === TOTAL ? 'Ver mis resultados' : 'Siguiente'}
+              </button>
+              {step > 1 && (
+                <button type="button" className="btn-quiet" onClick={() => go(step - 1)}>
+                  Anterior
+                </button>
               )}
             </div>
-          </>
-        )}
+          </form>
+          <div className={s.notes}>
+            <div>
+              <p className="q-note">Tus respuestas se guardan solo en este dispositivo.</p>
+              {boot?.hasResult && <p className="q-note">Tus resultados anteriores se guardan hasta que termines.</p>}
+            </div>
+            {count > 0 && !confirming && (
+              <button
+                ref={triggerRef}
+                type="button"
+                className="btn-quiet"
+                onClick={() => {
+                  focusNext.current = 'keep';
+                  setConfirming(true);
+                }}
+              >
+                Empezar de nuevo
+              </button>
+            )}
+            {confirming && (
+              <div className="confirm" role="group" aria-labelledby="x-confirm" onKeyDown={(e) => e.key === 'Escape' && keep()}>
+                <p id="x-confirm">{count === 1 ? '¿Borrar tu respuesta y empezar de nuevo?' : `¿Borrar tus ${count} respuestas y empezar de nuevo?`}</p>
+                <div className="confirm-actions">
+                  <button type="button" className="btn-quiet" onClick={startOver}>
+                    Borrar y empezar de nuevo
+                  </button>
+                  <button ref={keepRef} type="button" className="btn-quiet" onClick={keep}>
+                    Conservar mis respuestas
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );
