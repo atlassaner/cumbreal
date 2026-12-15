@@ -5,6 +5,7 @@ import SiteHeader from '@/components/SiteHeader';
 import HeroQuestion from '@/components/HeroQuestion';
 import LabelSlip from '@/components/LabelSlip';
 import ResultsLink from '@/components/ResultsLink';
+import SummitBackdrop from '@/components/SummitBackdrop';
 import { PATHWAYS } from '@/lib/pathways';
 import s from './page.module.css';
 
@@ -137,27 +138,26 @@ export default function Home() {
 
       <footer className={s.summit} aria-labelledby="cumbre">
         <div className={`container ${s.summitText}`}>
-          <h2 id="cumbre" className={s.h2}>
-            Empieza por una pregunta.
-          </h2>
-          <p className={s.close}>
-            <Link className="btn" href="/explorar">
-              Ir a la exploración
-            </Link>
-            <ResultsLink className={`link ${s.tall}`} />
-          </p>
-          <p>
-            <a className={`link ${s.tall}`} href="mailto:cumbreal.cc@gmail.com">
-              Escríbenos: cumbreal.cc@gmail.com
-            </a>
-          </p>
-          <p className={s.small}>Cumbreal es un prototipo para estudiantes de El Salvador.</p>
+          <div className={s.plate}>
+            <h2 id="cumbre" className={s.h2}>
+              Empieza por una pregunta.
+            </h2>
+            <p className={s.close}>
+              <Link className="btn" href="/explorar">
+                Ir a la exploración
+              </Link>
+              <ResultsLink className={`link ${s.tall}`} />
+            </p>
+            <p>
+              <a className={`link ${s.tall}`} href="mailto:cumbreal.cc@gmail.com">
+                Escríbenos: cumbreal.cc@gmail.com
+              </a>
+            </p>
+            <p className={s.small}>Cumbreal es un prototipo para estudiantes de El Salvador.</p>
+          </div>
         </div>
-        {/* The paper-cut summit: behind the text on wide screens, under it on phones. Never in the first screen, so it loads lazily. */}
-        <picture className={s.backdrop}>
-          <source media="(max-width: 40rem)" srcSet="/brand/landscapes/cumbreal-summit-mobile.webp" width={960} height={536} />
-          <img src="/brand/landscapes/cumbreal-summit.webp" width={1600} height={893} alt="" loading="lazy" decoding="async" />
-        </picture>
+        {/* The paper-cut summit, with the Topography contour scene over it once WebGL2 is ready near the footer. */}
+        <SummitBackdrop />
       </footer>
     </>
   );
