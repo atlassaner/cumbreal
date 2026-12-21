@@ -1,63 +1,168 @@
-import { Header } from '@/components/cumbreal/header';
-import { Hero } from '@/components/cumbreal/hero';
-import { Footer } from '@/components/cumbreal/footer';
-import { Cumbi, CumbiState } from '@/components/cumbreal/cumbi';
-import { PathwayExplorer } from '@/components/cumbreal/pathway-explorer';
-const steps: {
-  state: CumbiState;
-  title: string;
-  text: string;
-}[] = [
-  {
-    state: 'Curioso',
-    title: 'Conócete un poco más',
-    text: 'Una exploración breve para pensar en tus intereses. Un punto de partida, no una etiqueta.',
-  },
-  {
-    state: 'Leyendo',
-    title: 'Dale valor a lo que haces',
-    text: 'Registra un proyecto, explica lo que aprendiste y reúne evidencia de tus capacidades.',
-  },
-  {
-    state: 'Explorando',
-    title: 'Explora nuevas posibilidades',
-    text: 'Conecta tus aprendizajes con caminos que puedas probar, paso a paso.',
-  },
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
+import SiteHeader from '@/components/SiteHeader';
+import HeroQuestion from '@/components/HeroQuestion';
+import LabelSlip from '@/components/LabelSlip';
+import Magnetic from '@/components/Magnetic';
+import ResultsLink from '@/components/ResultsLink';
+import SummitBackdrop from '@/components/SummitBackdrop';
+import { PATHWAYS } from '@/lib/pathways';
+import s from './page.module.css';
+
+// The title, description and Open Graph come from the layout; a canonical there would also land on the 404.
+export const metadata: Metadata = { alternates: { canonical: '/' } };
+
+// The three stops under "18 preguntas, un proyecto, una hoja." (rebuild/ux.md §6.3), trimmed so no screen passes about 80 words.
+const STRETCHES = [
+  { pose: 'curioso', title: 'Explora tus intereses', text: 'Una pregunta por pantalla. Al final ves tus seis áreas.' },
+  { pose: 'explorando', title: 'Prueba un proyecto pequeño', text: 'Cada ruta propone uno y qué guardar como evidencia.' },
+  { pose: 'leyendo', title: 'Lleva tu hoja a tu orientador', text: 'Imprímela y anota qué hiciste y qué descubriste.' },
 ];
+
+// The home's one line per route: eight words or fewer, about 80 words for the list (orchestrator decision 2, recorded in rebuild/ux.md §6.4).
+const ROUTE_LINES: Record<string, string> = {
+  software: 'Herramientas digitales para tu comunidad.',
+  health: 'Cuidado y prevención en tu comunidad.',
+  design: 'Imagen y relato para causas locales.',
+  energy: 'Electricidad, automatización y energía eficiente.',
+  business: 'Ideas de negocio convertidas en proyectos.',
+  agriculture: 'Cultivos, alimentos y recursos naturales.',
+  tourism: 'Cultura y paisajes de El Salvador.',
+  logistics: 'Inventarios, rutas y envíos que llegan.',
+};
+
 export default function Home() {
   return (
     <>
-      <Header />
+      <SiteHeader />
       <main id="contenido">
-        <Hero />
-        <section id="metodo" className="bg-canvas-subtle py-14 lg:py-16">
-          <div className="wrap">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div>
-                <h2 className="text-4xl">Tu recorrido se construye haciendo.</h2>
-              </div>
-              <p className="max-w-sm text-ink-muted">No necesitas tener todas las respuestas. Solo un lugar para comenzar.</p>
-            </div>
-            <div className="grid md:grid-cols-3 gap-8 mt-10">
-              {steps.map((s) => (
-                <article key={s.title} className="border-t border-ink/20 pt-4">
-                  <Cumbi state={s.state} size={100} />
-                  <h3 className="text-2xl mt-3">{s.title}</h3>
-                  <p className="text-ink-muted mt-3">{s.text}</p>
-                </article>
-              ))}
+        <section className={s.hero} aria-labelledby="hero-title">
+          <div className={`container ${s.grid}`}>
+            <h1 id="hero-title" className={s.title}>
+              Antes de la cumbre, prueba el camino.
+            </h1>
+            <p className={s.lede}>Responde 18 preguntas y elige un proyecto pequeño para empezar.</p>
+            <Image
+              className={s.cumbi}
+              src="/brand/cumbi/curioso.svg"
+              width={240}
+              height={240}
+              alt="Cumbi curioso, con un signo de pregunta"
+              loading="eager"
+            />
+            <div className={s.sheet}>
+              <HeroQuestion />
             </div>
           </div>
+          {/* eslint-disable-next-line @next/next/no-img-element -- two pre-sized WebPs in a srcset; images are unoptimized in this project. */}
+          <img
+            className={s.ridge}
+            src="/brand/landscapes/cumbreal-ridge-1600.webp"
+            srcSet="/brand/landscapes/cumbreal-ridge-800.webp 800w, /brand/landscapes/cumbreal-ridge-1600.webp 1600w"
+            sizes="100vw"
+            width={1600}
+            height={232}
+            alt=""
+          />
         </section>
-        <section id="trayectorias" className="wrap py-16 lg:py-20">
-          <h2 className="text-4xl">Hay más de una forma de llegar.</h2>
-          <p className="text-ink-muted mt-4 max-w-xl">
-            Elige un camino y descubre qué podrías aprender. Empieza con una experiencia pequeña y real.
-          </p>
-          <PathwayExplorer />
+
+        <section className={`${s.section} ${s.recorrido}`} aria-labelledby="recorrido">
+          <div className="container">
+            <h2 id="recorrido" className={s.h2}>
+              18 preguntas, un proyecto, una hoja.
+            </h2>
+            {/* The climb: each stop stands a step higher on the same field paper the routes are printed on. */}
+            <ol className={s.climb}>
+              {STRETCHES.map((st) => (
+                <li key={st.pose} className={s.stop}>
+                  <Image className={s.marker} src={`/brand/cumbi/${st.pose}.svg`} width={120} height={120} alt="" />
+                  <div className={s.ledge}>
+                    <h3 className={s.h3}>{st.title}</h3>
+                    <p className={s.stopText}>{st.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </section>
+
+        <div className={`ridge-cut ${s.field}`}>
+          <section className={s.section} aria-labelledby="rutas">
+            {/* The intro line is the cut rebuild/ux.md §6.4 names, made to keep this screen under the 95-word budget. */}
+            <div className={`container ${s.routesGrid}`}>
+              <h2 id="rutas" className={s.h2}>
+                Ocho rutas para probar en pequeño.
+              </h2>
+              <ul className={s.routes}>
+                {PATHWAYS.map((p) => (
+                  <li key={p.id} className={s.route}>
+                    <h3 className={s.h3}>{p.title}</h3>
+                    <p>{ROUTE_LINES[p.id]}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          <section className={s.section} aria-labelledby="que-es">
+            <div className={`container ${s.what}`}>
+              <h2 id="que-es" className={`${s.h2} ${s.whatTitle}`}>
+                Lo que es y lo que no es.
+              </h2>
+              <div className={s.es}>
+                <h3 className={s.h3}>Es</h3>
+                <ul className={s.plain}>
+                  <li>Una exploración de intereses con 18 preguntas.</li>
+                  <li>Un punto de partida para hablar con tu orientador.</li>
+                  <li>Gratis y sin cuenta.</li>
+                </ul>
+              </div>
+              <div className={s.noes}>
+                <h3 className={s.h3}>No es</h3>
+                <ul className={s.plain}>
+                  <li>Un diagnóstico ni una prueba validada.</li>
+                  <li>Una medida de tu capacidad ni de tus notas.</li>
+                  <li>Una promesa de empleo.</li>
+                </ul>
+              </div>
+              {/* Before the slip in source order, so on a phone the answer frames the joke label instead of following it. */}
+              <p className={s.label}>
+                Aquí no hay etiquetas: tus intereses pueden cambiar.
+              </p>
+              <div className={s.slip}>
+                <LabelSlip />
+              </div>
+            </div>
+          </section>
+        </div>
       </main>
-      <Footer />
+
+      <footer className={s.summit} aria-labelledby="cumbre">
+        <div className={`container ${s.summitText}`}>
+          <div className={s.plate}>
+            <h2 id="cumbre" className={s.h2}>
+              Empieza por una pregunta.
+            </h2>
+            <p className={s.close}>
+              <Magnetic>
+                <Link className="btn" href="/explorar">
+                  Ir a la exploración
+                </Link>
+              </Magnetic>
+              <ResultsLink className={`link ${s.tall}`} />
+            </p>
+            <p>
+              <a className={`link ${s.tall}`} href="mailto:cumbreal.cc@gmail.com">
+                Escríbenos: cumbreal.cc@gmail.com
+              </a>
+            </p>
+            <p className={s.small}>Cumbreal es un prototipo para estudiantes de El Salvador.</p>
+          </div>
+        </div>
+        {/* The paper-cut summit, with the Topography contour scene over it once WebGL2 is ready near the footer. */}
+        <SummitBackdrop />
+      </footer>
     </>
   );
 }

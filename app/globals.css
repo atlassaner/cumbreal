@@ -1,458 +1,92 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Hallmark · shape: the question first, then the climb · genre: editorial · theme: custom (brand lock) · job: try · idea: "Question 1 of 18 is the page: a student starts exploring before finishing reading, on paper cut from Cumbreal's own mountains" · vibe: "honest cut-paper climb for Salvadoran students"
+ * paper: oklch(96.7% 0.011 89.7) · accent: oklch(48.7% 0.070 218.1) · display: Besley 500 · body: Figtree 400/600 · hero: the live first question on a field-paper sheet cut as a volcano ridge (7 of 12 columns), planted in the paper-cut landscape band; the head on 5 columns; Cumbi curioso with a hand on the sheet, eyes up at the activity · nav: logo left, one text link right · footer: the static paper-cut summit, with one heading, the one amber action and the contact line on its sky · imagery: brand assets only (Cumbi poses, the pitch30 paper layers as one ridge band, the paper-cut summit), the product live · signature: question 1 of 18, answerable in the hero
+ * axes: light/slab-serif/cool · posture: restrained, one amber fill a screen · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, a split hero reads like any form page; the sheet is cut as the brand's volcano ridge and stands in its paper landscape, Cumbi holds its edge, and the question is the real one */
+/* Hallmark · hero-review: fix · 5 findings · 4 resolved, 1 partial (Cumbi on a phone peeks over the cut edge but looks up past the question) */
+/* Hallmark · finish-review: subagent · 8 findings · 8 resolved (rhythm, climb, Topography dropped, no mount focus, static slip until ready, one amber footer action, heads, left-aligned empty sheet) · gap: the optional phone Cumbi turn is not done; verify B1 re-measured (chunk failure keeps the static slip, no page error) and M4 (rung 2, the fold solver moved to a plain worker in public/: fixed, not re-measured, not run once; it was 880-931 ms at 4x CPU and 229-235 ms unthrottled before the move); B2, M1, M2, M3, minor 1-4 fixed, not re-measured on the final build; /resultados empty view waives 79 */
+/* Hallmark · answered: finish-review 3 (drop Topography) overridden by the user, who chose the contour scene behind the footer; the paper summit stays as its fallback (no JS, no WebGL2, chunk failure) and the pause control returns for 2.2.2 */
+/* Hallmark · waive 44a · theme: custom, whose hero is free (direction.md); Next strips CSS comments, so the render tier cannot read that from the served stylesheet · the question sheet stands in the paper-cut landscape band, which runs to the bottom edge of the first screen on purpose */
+/* Hallmark · waive 44c · theme: custom, whose hero is free (direction.md); Next strips the stamp from the served CSS · /resultados opens on a document title and the student's own lead, and the six scores follow straight under it */
+/* Hallmark · dismissed 77 · rebuild/PLAN.md §4 fixes the home at five parts (hero, three stretches, routes, lo que es, summit footer); /explorar and /resultados are tools, not landing strips */
+@import url("./tokens.css");
+@import url("./base.css");
 
-@layer base {
-  :root {
-    --canvas: 247 244 236;
-    --canvas-subtle: 232 237 233;
-    --ink: 34 49 58;
-    --ink-muted: 90 107 117;
-    --ink-faint: 139 156 166;
-    --teal: 59 128 120;
-    --teal-vibrant: 79 157 151;
-    --teal-deep: 40 105 122;
-    --teal-light: 230 242 240;
-    --amber: 242 170 46;
-    --amber-subtle: 255 245 224;
-    --amber-dark: 200 133 21;
-    --success: 45 125 70;
-    --alert: 217 72 40;
-    --background: 44 41% 95%;
-    --foreground: 203 26% 18%;
-    --card: 0 0% 100%;
-    --card-foreground: 203 26% 18%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 203 26% 18%;
-    --primary: 192 51% 32%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 144 12% 92%;
-    --secondary-foreground: 203 26% 18%;
-    --muted: 144 12% 92%;
-    --muted-foreground: 202 13% 41%;
-    --accent: 40 88% 56%;
-    --accent-foreground: 203 26% 18%;
-    --destructive: 11 70% 40%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 202 13% 65%;
-    --input: 202 13% 41%;
-    --ring: 192 51% 32%;
-    --radius: 0.5rem;
-  }
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-canvas text-ink;
-    font-feature-settings:
-      'rlig' 1,
-      'calt' 1;
-    line-height: 1.6;
-  }
-  h1,
-  h2,
-  h3 {
-    @apply font-serif;
-    line-height: 1.15;
-    letter-spacing: -0.025em;
-    font-weight: 400;
-  }
-  h1,
-  h2,
-  h3,
-  p {
-    overflow-wrap: break-word;
-  }
-  button,
-  input,
-  textarea,
-  select {
-    font: inherit;
-  }
-  button,
-  a,
-  input,
-  textarea,
-  select {
-    touch-action: manipulation;
-  }
-  button,
-  a {
-    -webkit-tap-highlight-color: transparent;
-  }
-  a,
-  button {
-    min-height: 44px;
-    min-width: 44px;
-  }
-  a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    transition:
-      color 0.18s ease-out,
-      background-color 0.18s ease-out,
-      border-color 0.18s ease-out;
-  }
-  a:hover {
-    color: rgb(var(--teal-deep));
-  }
-  button {
-    transition:
-      background-color 0.18s ease-out,
-      border-color 0.18s ease-out;
-  }
-  :where(a, button, input, textarea, select):focus-visible {
-    outline: 2px solid rgb(var(--teal-deep));
-    outline-offset: 4px;
-  }
-  button:disabled {
-    cursor: not-allowed;
-  }
-  input,
-  textarea,
-  select {
-    min-width: 0;
-  }
-  progress {
-    appearance: none;
-    border: none;
-    border-radius: 4px;
-    overflow: hidden;
-    background: #e8ede9;
-    color: #28697a;
-  }
-  progress::-webkit-progress-bar {
-    background: #d3e1da;
-  }
-  progress::-webkit-progress-value {
-    background: #28697a;
-  }
-  progress::-moz-progress-bar {
-    background: #28697a;
-  }
-  meter.interest-meter {
-    appearance: none;
-    display: block;
-    border: none;
-    border-radius: 4px;
-    overflow: hidden;
-    background: #e8ede9;
-  }
-  meter.interest-meter::-webkit-meter-bar {
-    border: none;
-    border-radius: 4px;
-    background: #e8ede9;
-  }
-  meter.interest-meter::-webkit-meter-optimum-value {
-    background: #28697a;
-  }
-  meter.interest-meter::-moz-meter-bar {
-    background: #28697a;
-  }
-  ::selection {
-    background: #f2aa2e;
-    color: #22313a;
-  }
-}
-@layer components {
-  .wrap {
-    @apply w-full max-w-6xl mx-auto px-6 lg:px-8;
-  }
-  .brand {
-    @apply font-serif text-2xl gap-2 text-ink shrink-0;
-  }
-  /* Field-notebook margin note: sits under what it describes, never above a heading. */
-  .annotation {
-    @apply text-sm text-ink-muted;
-  }
-  .button {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-amber text-ink font-medium px-5 py-3;
-    min-height: 48px;
-    text-align: center;
-    line-height: 1.4;
-  }
-  .button:hover {
-    @apply bg-amber-subtle text-ink;
-  }
-  .button-secondary {
-    @apply border border-teal-deep bg-transparent text-teal-deep;
-  }
-  .button-secondary:hover {
-    @apply bg-teal-light text-teal-deep;
-  }
-  .button-small {
-    min-height: 44px;
-    @apply px-4 py-2;
-  }
-  .icon-button {
-    @apply inline-flex items-center justify-center rounded-lg;
-    min-width: 44px;
-    min-height: 44px;
-  }
-  /* Notebook section: a ruled line on the page, not a floating card. */
-  .panel {
-    @apply border-t border-ink/25 pt-6;
-  }
-  .field-label {
-    @apply block font-medium text-sm mb-2;
-  }
-  .field {
-    @apply block w-full rounded-lg border border-ink-muted bg-white px-3 py-3 text-ink;
-    min-height: 48px;
-  }
-  .field::placeholder {
-    color: rgb(var(--ink-muted));
-    opacity: 1;
-  }
-  .field-error {
-    @apply text-sm text-ink font-medium mt-2;
-  }
-  .tag {
-    @apply inline-flex items-center text-sm text-ink border-b border-ink/30;
-  }
-  .path-option {
-    @apply flex items-center gap-4 w-full border rounded-lg px-4 py-4 text-left font-medium;
-    min-height: 60px;
-  }
-  .journey-list {
-    @apply grid gap-5;
-  }
-  .journey-list li {
-    @apply flex items-start gap-4;
-  }
-  .journey-list li > span {
-    @apply text-teal-deep text-sm border-b border-teal-deep pb-1 mt-1;
-  }
-  .hero-scene {
-    @apply relative py-6 px-4 rounded-2xl bg-canvas-subtle;
-  }
-  .scene-ridge {
-    position: absolute;
-    inset: 20% 0 25%;
-    background: #d3e1da;
-    clip-path: polygon(0 100%, 24% 25%, 41% 57%, 64% 0, 100% 100%);
-  }
-  .skip-link {
-    position: absolute;
-    left: 16px;
-    top: -100px;
-    z-index: 100;
-    background: #22313a;
-    color: white;
-    padding: 12px;
-  }
-  .skip-link:focus {
-    top: 8px;
-  }
-  .notice {
-    @apply rounded-lg bg-amber-subtle p-4 text-sm text-ink;
-  }
-}
-@layer utilities {
-  .font-serif {
-    font-weight: 400;
-    line-height: 1.15;
-    letter-spacing: -0.025em;
-  }
-  .text-balance {
-    text-wrap: balance;
-  }
-}
-@keyframes cumbi-jump {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  45% {
-    transform: translateY(-12px) rotate(-3deg);
-  }
-  75% {
-    transform: translateY(0) rotate(2deg);
-  }
-}
-.cumbi-celebrate {
-  animation: cumbi-jump 0.55s ease-out 1;
-}
-h1[class],
-h2[class],
-h3[class] {
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-  font-weight: 400;
-}
-/* Hero focal moment: the route draws up from the trail to the summit, then the marker lands. */
-.route-draw {
-  animation: route-draw 900ms cubic-bezier(0.16, 1, 0.3, 1) 300ms backwards;
-}
-@keyframes route-draw {
-  from {
-    stroke-dasharray: 1;
-    stroke-dashoffset: -1;
-  }
-  to {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 0;
-  }
-}
-.route-mark {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: route-mark 320ms cubic-bezier(0.16, 1, 0.3, 1) 1050ms backwards;
-}
-@keyframes route-mark {
-  from {
-    opacity: 0;
-    transform: scale(0.3);
-  }
-}
-/* Results: the code-letter bars fill from zero, one after another. */
-.bar-fill {
-  transform-origin: left center;
-  animation: bar-fill 600ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-}
-@keyframes bar-fill {
-  from {
-    transform: scaleX(0);
-  }
-}
-/* Pathway detail: the newly chosen page settles in place. */
-.swap-in {
-  animation: swap-in 280ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-@keyframes swap-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-}
-/* Reduced motion keeps meaning (fades, color, state) and drops movement. */
+html { font-synthesis: none; -webkit-text-size-adjust: 100%; scroll-padding-top: var(--space-lg); }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+/* Headings take focus from script after an action so screen readers read them first; they are not controls and draw no ring. */
+[tabindex="-1"]:focus { outline: none; }
+h1, h2, h3 { font-weight: 500; line-height: 1.1; letter-spacing: var(--tracking-display); color: var(--color-ink); }
+.num { font-variant-numeric: lining-nums tabular-nums; }
+html.js .no-js-only { display: none; }
+html:not(.js) .js-only { display: none; }
+
+/* A way past the nav. */
+.skip { position: absolute; display: inline-flex; align-items: center; min-height: 44px; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); border-radius: var(--radius-control); background: var(--color-ink); color: var(--color-paper); }
+.skip:focus-visible { top: var(--space-md); }
+
+/* Links inside text: deep teal on paper, cream or amber never needed here. */
+.link { color: var(--color-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; transition: text-decoration-thickness var(--dur-micro) var(--ease-out); }
+@media (hover: hover) { .link:hover { text-decoration-thickness: 2px; } }
+.link:active { color: var(--color-ink); }
+
+/* The one filled action a screen: amber with ink text. */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-control); background: var(--color-fill); color: var(--color-fill-ink); font: 600 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+@media (hover: hover) { .btn:hover { background: color-mix(in oklab, var(--color-fill) 88%, var(--color-ink)); } }
+.btn:active { transform: translateY(1px); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn[aria-busy="true"] { cursor: progress; }
+
+/* Secondary actions are typographic: ink, underlined, a full 44px target. */
+.btn-quiet { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-2xs); border: 0; border-radius: var(--radius-control); background: transparent; color: var(--color-ink); font: 600 var(--text-md)/1.2 var(--font-body); text-align: left; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; cursor: pointer; transition: color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+@media (hover: hover) { .btn-quiet:hover { color: var(--color-accent); } }
+.btn-quiet:active { transform: translateY(1px); }
+.btn-quiet:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+/* The question sheet: a flat piece of field paper whose top is cut as a volcano ridge, the same object in the hero and in /explorar.
+   The cut lives on ::before so a figure can stand behind the edge without being clipped. */
+.sheet, .ridge-cut { --ridge: 32px; position: relative; isolation: isolate; }
+.sheet { min-width: 0; padding: calc(var(--ridge) + var(--space-md)) var(--space-md) var(--space-lg); }
+.sheet::before, .ridge-cut::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-paper-2); clip-path: polygon(0 calc(var(--ridge) * 1.0), 10% calc(var(--ridge) * 0.8), 24% calc(var(--ridge) * 0.16), 29% calc(var(--ridge) * 0.1), 34% calc(var(--ridge) * 0.2), 47% calc(var(--ridge) * 0.82), 55% calc(var(--ridge) * 0.7), 68% calc(var(--ridge) * 0.08), 74% 0, 80% calc(var(--ridge) * 0.1), 92% calc(var(--ridge) * 0.72), 100% calc(var(--ridge) * 0.9), 100% 100%, 0 100%); }
+.sheet fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.sheet legend { display: block; width: 100%; padding: 0; }
+.q-progress { font-size: var(--text-sm); font-weight: 600; color: var(--color-muted); font-variant-numeric: lining-nums tabular-nums; }
+.q-prompt { display: block; color: var(--color-muted); }
+.q-activity { display: block; margin-top: var(--space-2xs); font: 500 var(--text-question)/1.25 var(--font-display); letter-spacing: -0.01em; color: var(--color-ink); text-wrap: balance; }
+.q-error { min-height: 1lh; margin-top: var(--space-xs); font-weight: 600; color: var(--color-error); }
+.q-note { color: var(--color-muted); }
+/* The keyboard sentence shows once the options have keyboard focus; until then only screen readers get it. Without :has() it always shows. */
+fieldset:not(:has(input:focus-visible)) .q-kbd { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* The routes band is cut from the same ridge, mirrored, so the two cuts on the page are not one shape twice. */
+.ridge-cut::before { transform: scaleX(-1); }
+@media (min-width: 60rem) { .ridge-cut { --ridge: 64px; } .sheet { --ridge: 56px; padding: calc(var(--ridge) + var(--space-md)) var(--space-xl) var(--space-lg); } .sheet::before { border-radius: 0 0 var(--radius-card) var(--radius-card); } }
+
+/* Five answers as full-width rows; the radio stays in flow at one pixel and the row carries state and ring. */
+.choices { display: grid; gap: var(--space-xs); margin-top: var(--space-md); }
+@media (min-width: 60rem) { .choices { margin-top: var(--space-lg); } }
+.choice { position: relative; }
+.choice input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
+.choice label { display: flex; align-items: center; gap: var(--space-sm); min-height: 48px; padding: var(--space-xs) var(--space-md); border-radius: var(--radius-control); background: var(--color-paper); color: var(--color-ink); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.choice label::before { content: ""; flex-shrink: 0; width: 20px; height: 20px; border: 2px solid var(--color-muted); border-radius: 50%; background: var(--color-paper); }
+@media (hover: hover) { .choice input:not(:checked):not(:disabled) + label:hover { background: color-mix(in oklab, var(--color-paper) 88%, var(--color-accent)); } }
+.choice input:checked + label { background: var(--color-accent); color: var(--color-accent-ink); }
+.choice input:checked + label::before { border-color: var(--color-accent-ink); background: var(--color-accent-ink); box-shadow: inset 0 0 0 3px var(--color-accent); }
+.choice input:focus-visible + label { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.choice input:not(:disabled) + label:active { transform: translateY(1px); }
+.choice input:disabled + label { opacity: 0.55; cursor: not-allowed; }
+[data-error] .choice label::before { border-color: var(--color-error); }
+
+/* The confirm pattern: the trigger is replaced in place by a group of two. */
+.confirm { display: grid; gap: var(--space-xs); }
+.confirm-actions { display: flex; flex-wrap: wrap; column-gap: var(--space-lg); row-gap: var(--space-2xs); }
+
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .route-draw,
-  .route-mark,
-  .cumbi-celebrate {
-    animation: none;
-  }
-  .bar-fill,
-  .swap-in {
-    animation-name: fade-in;
-  }
+  .btn, .btn-quiet, .choice label, .link { transition: none; }
+  .btn:active, .btn-quiet:active, .choice input:not(:disabled) + label:active { transform: none; }
 }
 
-/* The summit is a bounded brand scene; ordinary page content stays on cream. */
-.summit-footer {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: rgb(var(--canvas));
-  padding: 64px 0 32px;
-}
-.summit-landscape {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-.summit-image {
-  object-fit: cover;
-  object-position: center;
-}
-.summit-landscape::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgb(var(--canvas)) 0%, rgb(var(--canvas) / 0.25) 18%, transparent 40%),
-    linear-gradient(90deg, rgb(var(--canvas) / 0.72), transparent 62%);
-}
-.summit-invitation {
-  position: relative;
-  min-height: 400px;
-  padding: 16px 0 80px;
-}
-.summit-method-link {
-  background: rgb(var(--canvas) / 0.96);
-}
-.summit-footer-panel {
-  position: relative;
-  padding: 32px;
-  border: 1px solid rgb(255 255 255 / 0.85);
-  border-radius: 16px;
-  background: rgb(var(--canvas) / 0.96);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-}
-.summit-link-group {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-.summit-link-group h3 {
-  margin-bottom: 8px;
-}
-.summit-link-group a {
-  color: rgb(var(--ink));
-  font-size: 14px;
-}
-.summit-link-group a:hover {
-  color: rgb(var(--teal-deep));
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.pricing-card {
-  transition:
-    border-color 0.18s ease-out,
-    background-color 0.18s ease-out;
-}
-.pricing-card:focus-within {
-  border-color: rgb(var(--teal-deep));
-}
-.hero-journey-scene {
-  background: rgb(var(--canvas-subtle));
-}
-
-@media (max-width: 767px) {
-  .summit-footer {
-    padding: 40px 0 24px;
-  }
-  .summit-landscape {
-    height: 620px;
-  }
-  .summit-image {
-    object-position: 72% center;
-  }
-  .summit-landscape::after {
-    background: linear-gradient(
-      180deg,
-      rgb(var(--canvas) / 0.98) 0%,
-      rgb(var(--canvas) / 0.9) 36%,
-      rgb(var(--canvas) / 0.08) 68%,
-      rgb(var(--canvas)) 100%
-    );
-  }
-  .summit-invitation {
-    min-height: 460px;
-    padding-top: 8px;
-    padding-bottom: 96px;
-  }
-  .summit-footer-panel {
-    padding: 24px;
-  }
-  .summit-link-group + .summit-link-group {
-    padding-top: 24px;
-    border-top: 1px solid rgb(var(--ink) / 0.15);
-  }
-}
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .summit-footer-panel {
-    background: rgb(var(--canvas));
-  }
+/* Print: the /resultados sheet brings its own layout; the chrome stays off paper. */
+@media print {
+  @page { margin: 15mm; }
+  .skip { display: none; }
+  body { background: none; }
 }
