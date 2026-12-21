@@ -1,0 +1,7 @@
+/* The field reaches 16px past the child; the negative margin takes that back, so layout is unchanged. */
+.field { display: inline-flex; margin: -16px; padding: 16px; }
+/* `translate` composes with the button's own :active transform instead of replacing it. */
+.field > * { translate: var(--mx, 0) var(--my, 0); transition: translate var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+@media (prefers-reduced-motion: reduce) {
+  .field > * { translate: none; transition: none; }
+}

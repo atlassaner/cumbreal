@@ -28,6 +28,11 @@ export default function Explorer() {
   const [writeFailed, setWriteFailed] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
+  // Which way the question sheet slides in; null on first paint so question 1 is never held back.
+  const [enter, setEnter] = useState<null | 'fwd' | 'back'>(null);
+  // A pointer pick waits 0.3 s on screen before moving on, so the student sees what they chose.
+  const pending = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(pending.current), []);
 
   useEffect(() => {
     const storageOk = storageWorks();
@@ -71,13 +76,15 @@ export default function Explorer() {
     if (!saveDraft(next, n) && boot?.storageOk) setWriteFailed(true);
   }
 
-  function go(n: number) {
+  function go(n: number, a: Answers = answers) {
+    window.clearTimeout(pending.current);
+    setEnter(n < step ? 'back' : 'fwd');
     setStep(n);
     setResumed(false);
     setProblem(null);
     setConfirming(false);
     focusNext.current = 'h1';
-    persist(answers, n);
+    persist(a, n);
   }
 
   function pick(v: number) {
@@ -85,19 +92,28 @@ export default function Explorer() {
     setAnswers(next);
     setProblem(null);
     persist(next, step);
+    return next;
   }
+
+  // Arrow keys check a radio and fire change and click too, so only a pointer pick moves on (WCAG 3.2.2).
+  const viaPointer = useRef(false);
 
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!answers[qid]) {
+    window.clearTimeout(pending.current);
+    advance(answers);
+  }
+
+  function advance(a: Answers) {
+    if (!a[qid]) {
       setProblem({ kind: 'pick' });
       focusNext.current = 'radio';
       return;
     }
-    if (step < TOTAL) return go(step + 1);
+    if (step < TOTAL) return go(step + 1, a);
     let result;
     try {
-      result = createDiagnosis(answers);
+      result = createDiagnosis(a);
     } catch {
       setProblem({ kind: 'missing', m: QUESTIONS.findIndex((q) => !answers[q.id]) + 1 });
       return;
@@ -122,6 +138,7 @@ export default function Explorer() {
   }
 
   function startOver() {
+    window.clearTimeout(pending.current);
     removeDraft();
     setAnswers({});
     setStep(1);
@@ -161,12 +178,17 @@ export default function Explorer() {
           </p>
           <progress className={s.progress} max={TOTAL} value={step} aria-hidden="true" />
           {/* Before hydration a submit still works: question 1 goes out as ?q1, as from the home form. */}
-          <form ref={formRef} method="get" action="/explorar" className={`sheet ${s.form}`} onSubmit={submit} noValidate>
+          <form ref={formRef} method="get" action="/explorar" className={`sheet ${s.form}`} onSubmit={submit} noValidate aria-busy={busy || undefined}>
             <fieldset
               key={qid}
               aria-describedby={problem ? 'q-error' : undefined}
               data-error={problem?.kind === 'pick' || undefined}
-              onKeyDown={enterSubmits}
+              data-enter={enter ?? undefined}
+              onKeyDown={(e) => {
+                viaPointer.current = false;
+                enterSubmits(e);
+              }}
+              onPointerDown={() => (viaPointer.current = true)}
             >
               <legend>
                 <span className="q-prompt">¿Cuánto te gustaría hacer esto, aunque aún no sepas cómo?</span>
@@ -174,23 +196,32 @@ export default function Explorer() {
                   {QUESTIONS[step - 1].text}
                 </h1>
               </legend>
-              <Likert name={`q${step}`} idPrefix={`q${step}`} value={answers[qid] ?? 0} onPick={pick} />
-              <p id="q-error" role="alert" className="q-error">
-                {problem?.kind === 'pick' && 'Elige una respuesta para seguir.'}
-                {problem?.kind === 'missing' && `Falta responder la pregunta ${problem.m}.`}
-              </p>
-              {problem?.kind === 'missing' && (
-                <button type="button" className="btn-quiet" onClick={() => go(problem.m)}>
-                  Ir a la pregunta {problem.m}
-                </button>
-              )}
+              <Likert
+                name={`q${step}`}
+                idPrefix={`q${step}`}
+                value={answers[qid] ?? 0}
+                onPick={(v) => !viaPointer.current && pick(v)}
+                onTap={(v) => {
+                  if (!viaPointer.current) return;
+                  const a = pick(v);
+                  window.clearTimeout(pending.current);
+                  pending.current = window.setTimeout(() => advance(a), 300);
+                }}
+              >
+                <p id="q-error" role="alert" className="q-error">
+                  {problem?.kind === 'pick' && 'Elige una respuesta para seguir.'}
+                  {problem?.kind === 'missing' && `Falta responder la pregunta ${problem.m}.`}
+                </p>
+                {problem?.kind === 'missing' && (
+                  <button type="button" className="btn-quiet" onClick={() => go(problem.m)}>
+                    Ir a la pregunta {problem.m}
+                  </button>
+                )}
+              </Likert>
             </fieldset>
             <div className={s.actions}>
-              <button type="submit" className="btn" aria-busy={busy || undefined}>
-                {step === TOTAL ? 'Ver mis resultados' : 'Siguiente'}
-              </button>
               {step > 1 && (
-                <button type="button" className="btn-quiet" onClick={() => go(step - 1)}>
+                <button type="button" className={`btn ${s.back}`} onClick={() => go(step - 1)}>
                   Anterior
                 </button>
               )}

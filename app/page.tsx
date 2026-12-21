@@ -4,6 +4,7 @@ import Link from 'next/link';
 import SiteHeader from '@/components/SiteHeader';
 import HeroQuestion from '@/components/HeroQuestion';
 import LabelSlip from '@/components/LabelSlip';
+import Magnetic from '@/components/Magnetic';
 import ResultsLink from '@/components/ResultsLink';
 import SummitBackdrop from '@/components/SummitBackdrop';
 import { PATHWAYS } from '@/lib/pathways';
@@ -125,12 +126,13 @@ export default function Home() {
                   <li>Una promesa de empleo.</li>
                 </ul>
               </div>
-              <div className={s.slip}>
-                <LabelSlip />
-              </div>
+              {/* Before the slip in source order, so on a phone the answer frames the joke label instead of following it. */}
               <p className={s.label}>
                 Aquí no hay etiquetas: tus intereses pueden cambiar.
               </p>
+              <div className={s.slip}>
+                <LabelSlip />
+              </div>
             </div>
           </section>
         </div>
@@ -143,9 +145,11 @@ export default function Home() {
               Empieza por una pregunta.
             </h2>
             <p className={s.close}>
-              <Link className="btn" href="/explorar">
-                Ir a la exploración
-              </Link>
+              <Magnetic>
+                <Link className="btn" href="/explorar">
+                  Ir a la exploración
+                </Link>
+              </Magnetic>
               <ResultsLink className={`link ${s.tall}`} />
             </p>
             <p>
