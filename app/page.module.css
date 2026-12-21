@@ -1,9 +1,11 @@
 .hero { position: relative; isolation: isolate; padding-top: var(--space-md); }
-.grid { position: relative; z-index: 1; display: grid; grid-template-areas: "title" "sheet" "lede"; row-gap: var(--space-md); }
+.grid { position: relative; z-index: 1; display: grid; grid-template-areas: "title" "lede" "sheet"; row-gap: var(--space-md); }
 .title { grid-area: title; max-width: 14ch; font-size: var(--text-display); line-height: 1.04; }
 .lede { grid-area: lede; max-width: 30ch; font-size: var(--text-lead); line-height: 1.45; }
 .sheet { grid-area: sheet; min-width: 0; margin-inline: calc(-1 * var(--gutter)); }
 .cumbi { display: none; }
+/* On a phone the lede sits above the sheet; its short measure leaves the right edge to Cumbi peeking over the ridge. */
+@media (max-width: 40rem) { .lede { max-width: 21ch; } }
 .ridge { display: block; width: 100%; height: 116px; margin-top: var(--space-lg); object-fit: cover; object-position: 50% 100%; }
 @media (min-width: 60rem) {
   .hero { padding-block: var(--space-xl); }
@@ -37,6 +39,7 @@
 
 .what { display: grid; gap: var(--space-lg); }
 .plain { margin: var(--space-xs) 0 0; padding-left: 1.1em; }
+.plain li { text-wrap: pretty; }
 .plain li + li { margin-top: var(--space-2xs); }
 .slip { width: 100%; max-width: 360px; justify-self: center; }
 /* The answer to the slip, set as a statement. */
@@ -81,6 +84,6 @@
   .label { grid-column: 1 / span 8; grid-row: 3; }
   .summit { min-height: clamp(480px, 44vw, 680px); }
   .summitText { padding-block: var(--space-2xl) var(--space-3xl); }
-  /* A flat cream label laid on the map, so the footer text never sits on a contour line. Invisible on the paper summit's sky. */
-  .plate { width: fit-content; max-width: 100%; margin-left: calc(-1 * var(--space-xl)); padding: var(--space-lg) var(--space-xl); border-radius: var(--radius-card); background: var(--color-paper); }
+  /* A flat field-paper label laid on the map, so the footer text never sits on a contour line and the label reads as paper, not a hole in the map. */
+  .plate { width: fit-content; max-width: 100%; margin-left: calc(-1 * var(--space-xl)); padding: var(--space-lg) var(--space-xl); border-radius: var(--radius-card); background: var(--color-paper-2); }
 }

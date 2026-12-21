@@ -3,9 +3,11 @@
 .form { display: grid; }
 .form fieldset { margin-top: var(--space-xs); }
 /* On a phone Cumbi peeks over the sheet's cut edge, standing behind the paper. */
-.cumbi { position: absolute; z-index: -2; top: -64px; right: 12%; width: 88px; height: 88px; }
+.cumbi { position: absolute; z-index: -2; top: -64px; right: 4%; width: 88px; height: 88px; }
 .submit { justify-self: start; margin-top: var(--space-2xs); }
 .slot { min-height: 2lh; margin-top: var(--space-md); }
 .slot p { max-width: 46ch; }
 @media (min-width: 60rem) { .cumbi { display: none; } }
+/* The sheet bleeds to the window edge below 60rem; its text lines up with the h1 on the page gutter. */
+@media (max-width: 60rem) { .form { padding-inline: var(--gutter); } }
 @media (max-width: 40rem) { .submit { justify-self: stretch; } }

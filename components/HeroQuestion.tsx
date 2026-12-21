@@ -16,6 +16,11 @@ type Slot = 'first' | 'resumed' | 'results' | 'confirm' | 'cleared';
 export default function HeroQuestion() {
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
+  // Arrow keys also fire click on a radio, so only a pointer pick submits (WCAG 3.2.2).
+  const viaPointer = useRef(false);
+  // A pointer pick waits 0.3 s on screen before the form goes, so the student sees what they chose.
+  const pending = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(pending.current), []);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const keepRef = useRef<HTMLButtonElement>(null);
   const focusNext = useRef<'trigger' | 'keep' | 'radio' | null>(null);
@@ -27,6 +32,7 @@ export default function HeroQuestion() {
   useEffect(() => {
     const form = formRef.current!;
     form.noValidate = true;
+    form.setAttribute('data-ready', ''); // hands taps over from the pre-hydration GET in app/layout.tsx
     const { draft } = readDraft();
     const count = draft ? answeredCount(draft.answers) : 0;
     if (draft && count > 0) {
@@ -73,6 +79,7 @@ export default function HeroQuestion() {
   }
 
   function startOver() {
+    window.clearTimeout(pending.current);
     removeDraft();
     formRef.current?.reset();
     setError(false);
@@ -84,32 +91,44 @@ export default function HeroQuestion() {
   const hasDraft = slot === 'resumed' || slot === 'confirm';
 
   return (
-    <form ref={formRef} id="pregunta-1" method="get" action="/explorar" className={`sheet ${s.form}`} onSubmit={submit}>
+    <form ref={formRef} id="pregunta-1" method="get" action="/explorar" className={`sheet ${s.form}`} onSubmit={submit} aria-busy={busy || undefined}>
       <Image className={s.cumbi} src="/brand/cumbi/curioso.svg" width={88} height={88} alt="Cumbi curioso, con un signo de pregunta" />
       <p className="q-progress">Pregunta 1 de {TOTAL}</p>
       <fieldset
         aria-describedby={error ? 'h-q1-error' : undefined}
         data-error={error || undefined}
-        onKeyDown={enterSubmits}
+        onKeyDown={(e) => {
+          viaPointer.current = false;
+          enterSubmits(e);
+        }}
+        onPointerDown={() => (viaPointer.current = true)}
         onChange={() => setError(false)}
       >
         <legend>
           <span className="q-prompt">¿Cuánto te gustaría hacer esto, aunque aún no sepas cómo?</span>
           <span className="q-activity">{QUESTIONS[0].text}</span>
         </legend>
-        <Likert name="q1" idPrefix="h-q1" />
-        <p className="q-error" id="h-q1-error" role="alert">
-          {error ? 'Elige una respuesta para seguir.' : ''}
-        </p>
+        <Likert name="q1" idPrefix="h-q1" onTap={() => {
+            if (!viaPointer.current) return;
+            window.clearTimeout(pending.current);
+            pending.current = window.setTimeout(() => formRef.current?.requestSubmit(), 300);
+          }}>
+          <p className="q-error" id="h-q1-error" role="alert">
+            {error ? 'Elige una respuesta para seguir.' : ''}
+          </p>
+        </Likert>
       </fieldset>
-      <button className={`btn ${s.submit}`} type="submit" aria-busy={busy || undefined}>
+      <button className={`btn no-js-only ${s.submit}`} type="submit">
         {hasDraft ? 'Continuar' : 'Siguiente'}
       </button>
       <div className={`q-note ${s.slot}`} aria-live="polite">
         {slot === 'first' && <p>Sin cuenta. Tus respuestas se guardan solo en este dispositivo.</p>}
         {slot === 'resumed' && (
           <p>
-            Continúa donde quedaste: llevas {k} de {TOTAL}.{' '}
+            <Link className="link" href="/explorar">
+              Continúa donde quedaste
+            </Link>
+            : llevas {k} de {TOTAL}.{' '}
             <button
               ref={triggerRef}
               type="button"
