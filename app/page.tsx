@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { FooterLinks } from '@/components/SiteFooter';
 import SiteHeader from '@/components/SiteHeader';
 import HeroQuestion from '@/components/HeroQuestion';
 import LabelSlip from '@/components/LabelSlip';
 import Magnetic from '@/components/Magnetic';
 import ResultsLink from '@/components/ResultsLink';
 import SummitBackdrop from '@/components/SummitBackdrop';
-import { PATHWAYS } from '@/lib/pathways';
+import { PATHWAYS, routeHref } from '@/lib/pathways';
 import s from './page.module.css';
 
 // The title, description and Open Graph come from the layout; a canonical there would also land on the 404.
@@ -97,7 +98,9 @@ export default function Home() {
               <ul className={s.routes}>
                 {PATHWAYS.map((p) => (
                   <li key={p.id} className={s.route}>
-                    <h3 className={s.h3}>{p.title}</h3>
+                    <h3 className={s.h3}>
+                      <Link href={routeHref(p.id)}>{p.title}</Link>
+                    </h3>
                     <p>{ROUTE_LINES[p.id]}</p>
                   </li>
                 ))}
@@ -152,6 +155,7 @@ export default function Home() {
               </Magnetic>
               <ResultsLink className={`link ${s.tall}`} />
             </p>
+            <FooterLinks />
             <p>
               <a className={`link ${s.tall}`} href="mailto:cumbreal.cc@gmail.com">
                 Escríbenos: cumbreal.cc@gmail.com

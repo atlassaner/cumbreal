@@ -15,6 +15,8 @@ export const GLOSS: Record<HollandType, string> = {
 // Each answer is worth 0 to 4, three per area, so an area runs 0 to 12.
 export const points = (v: number) => Math.round(v * 12);
 
+export const dateEs = (iso: string) => new Intl.DateTimeFormat('es-SV', { dateStyle: 'long' }).format(new Date(iso));
+
 // "A", "A y B", "A, B y C".
 export const listEs = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} y ${items[items.length - 1]}`);
 

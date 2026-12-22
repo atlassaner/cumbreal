@@ -28,9 +28,9 @@ const udb = 'https://www.udb.edu.sv/udb/pagina/nuevoingreso/programa_orientacion
 const btv = (program: string): EducationalOption => ({
   level: 'BTV',
   program,
-  institution: 'MINED · consultar centros educativos',
+  institution: 'MINED, consultar centros educativos',
   sourceUrl: mined,
-  note: 'Catálogo publicado en 2020. Confirma la oferta actual y el centro con MINED.',
+  note: 'Catálogo de 2020. Confirma el centro con MINED.',
 });
 const option = (
   level: 'Técnico' | 'Universidad',
@@ -79,7 +79,7 @@ const catalog: Omit<Pathway, 'hollandCode'>[] = [
     riasecVector: [0.1, 0.3, 0.9, 0.4, 0.6, 0.2],
     description: 'Da forma visual y narrativa a las ideas de marcas, colectivos y causas locales.',
     educationalOptions: [
-      btv('Diseño Gráfico · opción articulada'),
+      btv('Diseño Gráfico, opción articulada'),
       option('Técnico', 'Técnico en Diseño Gráfico', 'UDB', udb),
       option('Universidad', 'Licenciatura en Comunicación Social', 'UCA', uca),
     ],
@@ -133,7 +133,7 @@ const catalog: Omit<Pathway, 'hollandCode'>[] = [
       option(
         'Técnico',
         'Agrónomo en el Grado de Técnico',
-        'ENA · Ciudad Arce',
+        'ENA, Ciudad Arce',
         'https://ena.edu.sv/wp-content/uploads/2025/07/CATALOGO-INFORMATIVO-NUEVO-INGRESO-A%C3%91O-2026-ACTUALIZADO-11062025.pdf',
         'El catálogo 2026 indica 3 años; no todos los técnicos duran 2 años.',
       ),
@@ -180,3 +180,17 @@ const catalog: Omit<Pathway, 'hollandCode'>[] = [
   },
 ];
 export const PATHWAYS: Pathway[] = catalog.map((path) => ({ ...path, hollandCode: hollandCode(path.riasecVector) }));
+
+// Public URLs are in Spanish; saved results keep the ids.
+export const ROUTE_SLUGS: Record<string, string> = {
+  software: 'software',
+  health: 'salud',
+  design: 'diseno',
+  energy: 'energia',
+  business: 'negocios',
+  agriculture: 'agroindustria',
+  tourism: 'turismo',
+  logistics: 'logistica',
+};
+export const routeHref = (id: string) => `/rutas/${ROUTE_SLUGS[id]}`;
+export const routeBySlug = (slug: string | null) => PATHWAYS.find((p) => ROUTE_SLUGS[p.id] === slug);

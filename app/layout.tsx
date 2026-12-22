@@ -1,7 +1,7 @@
 import './globals.css';
 import type { Metadata } from 'next';
 import { Besley, Figtree } from 'next/font/google';
-import { og } from '@/lib/meta';
+import { og, SITE } from '@/lib/meta';
 
 const besley = Besley({ subsets: ['latin'], weight: '500', variable: '--font-besley', display: 'swap' });
 const figtree = Figtree({ subsets: ['latin'], weight: ['400', '600'], variable: '--font-figtree', display: 'swap' });
@@ -10,7 +10,7 @@ const description =
   'Responde 18 preguntas sobre actividades, mira qué rutas se parecen a tus intereses y elige un proyecto pequeño para empezar. Gratis y sin cuenta.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://cumbreal.vercel.app'),
+  metadataBase: new URL(SITE),
   title: 'Cumbreal: antes de la cumbre, prueba el camino',
   description,
   openGraph: og('Cumbreal: antes de la cumbre, prueba el camino', description, '/'),

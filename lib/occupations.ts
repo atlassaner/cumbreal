@@ -32,7 +32,7 @@ export const OCCUPATIONAL_CONTEXT: Record<string, OccupationalContext | undefine
       },
     ],
     independentPath: 'Explora servicios web para negocios u organizaciones. Define alcance, costos y mantenimiento antes de ofrecerlos.',
-    sourceLabel: 'ITCA-FEPADE · Desarrollo de Software',
+    sourceLabel: 'ITCA-FEPADE, Desarrollo de Software',
     sourceUrl: 'https://www.itca.edu.sv/carreras/ingenieria-de-desarrollo-de-software/',
   },
   health: {
@@ -50,10 +50,10 @@ export const OCCUPATIONAL_CONTEXT: Record<string, OccupationalContext | undefine
         preparation: 'Promoción de la salud, prevención y educación de personas y familias.',
       },
     ],
-    sourceLabel: 'IEPROES · Técnico en Enfermería',
+    sourceLabel: 'IEPROES, Técnico en Enfermería',
     sourceUrl: 'https://www.ieproes.edu.sv/tecnico-en-enfermeria/',
     sourceNote:
-      'Estos ejemplos requieren formación profesional. Una infografía o un perfil de intereses no habilitan para atender pacientes; confirma los requisitos de ejercicio con la institución y la autoridad competente.',
+      'Requieren formación profesional: ni una infografía ni un perfil de intereses habilitan para atender pacientes. Confirma los requisitos con la institución y la autoridad competente.',
   },
   design: {
     occupations: [
@@ -62,7 +62,7 @@ export const OCCUPATIONAL_CONTEXT: Record<string, OccupationalContext | undefine
       { title: 'Creación de contenidos multimedia', preparation: 'Producción de contenidos digitales y uso de tecnologías de diseño.' },
     ],
     independentPath: 'Explora encargos de identidad visual o contenidos. Un portafolio puede mostrar qué sabes hacer y cómo trabajas.',
-    sourceLabel: 'UDB · Técnico en Diseño Gráfico',
+    sourceLabel: 'UDB, Técnico en Diseño Gráfico',
     sourceUrl: 'https://www.udb.edu.sv/udb/carreras/carrera/tecnico_en_diseno_grafico',
   },
   energy: {
@@ -82,7 +82,7 @@ export const OCCUPATIONAL_CONTEXT: Record<string, OccupationalContext | undefine
     ],
     independentPath:
       'Con formación técnica y las condiciones de seguridad necesarias, explora servicios o proyectos de energías renovables.',
-    sourceLabel: 'ITCA-FEPADE · Energías Renovables',
+    sourceLabel: 'ITCA-FEPADE, Energías Renovables',
     sourceUrl: 'https://www.itca.edu.sv/portal-nuevo-ingreso/carrerastecnicas/tecnico-renovables.html',
   },
   business: {
@@ -101,7 +101,7 @@ export const OCCUPATIONAL_CONTEXT: Record<string, OccupationalContext | undefine
       },
     ],
     independentPath: 'Explora un negocio propio: contrasta una necesidad con clientes y prepara un modelo de negocio antes de invertir.',
-    sourceLabel: 'UCA · Administración de Empresas',
+    sourceLabel: 'UCA, Administración de Empresas',
     sourceUrl: 'https://uca.edu.sv/admisiones/carrera/licenciatura-en-administracion-de-empresas-semipresencial/',
   },
   agriculture: {
@@ -111,10 +111,10 @@ export const OCCUPATIONAL_CONTEXT: Record<string, OccupationalContext | undefine
       { title: 'Producción agroindustrial', preparation: 'Procesamiento de alimentos y manejo técnico de procesos agroindustriales.' },
     ],
     independentPath: 'Explora un proyecto productivo a pequeña escala, con estimaciones de agua, costos y posibles compradores.',
-    sourceLabel: 'ENA · Perfil profesional y plan de estudios',
+    sourceLabel: 'ENA, Perfil profesional y plan de estudios',
     sourceUrl: 'https://ena.edu.sv/wp-content/uploads/2022/07/Cat%C3%A1logo-informativo-ENA-2023.pdf',
     sourceNote:
-      'Referencia histórica: catálogo 2023, perfil de egreso y plan de estudios. Los ejemplos son una síntesis editorial; confirma la oferta y los requisitos actuales con ENA.',
+      'Es una referencia histórica: el catálogo 2023. Confirma la oferta y los requisitos actuales con ENA.',
   },
   tourism: {
     occupations: [
@@ -126,7 +126,7 @@ export const OCCUPATIONAL_CONTEXT: Record<string, OccupationalContext | undefine
       { title: 'Organización de eventos turísticos', preparation: 'Logística, presupuesto y atención a participantes.' },
     ],
     independentPath: 'Explora experiencias turísticas locales, considerando patrimonio, accesibilidad, seguridad y costos.',
-    sourceLabel: 'ITCA-FEPADE · Hotelería y Turismo',
+    sourceLabel: 'ITCA-FEPADE, Hotelería y Turismo',
     sourceUrl: 'https://www.itca.edu.sv/portal-nuevo-ingreso/carrerastecnicas/hoteleria-turismo.html',
   },
   logistics: {
@@ -146,7 +146,7 @@ export const OCCUPATIONAL_CONTEXT: Record<string, OccupationalContext | undefine
     ],
     independentPath:
       'Explora servicios de organización de entregas o inventarios para negocios locales, con costos y responsabilidades definidos.',
-    sourceLabel: 'ITCA-FEPADE · Logística Global',
+    sourceLabel: 'ITCA-FEPADE, Logística Global',
     sourceUrl: 'https://www.itca.edu.sv/portal-nuevo-ingreso/carrerastecnicas/superior-logistica.html',
   },
 };

@@ -35,6 +35,13 @@
 .field > .section:last-child { padding-bottom: var(--space-2xl); }
 .routes { display: grid; margin: var(--space-xl) 0 0; padding: 0; list-style: none; }
 .route { padding-block: var(--space-md) var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
+/* The whole row opens the route; the title carries the link and the ring. */
+.route { position: relative; }
+.route a { text-decoration-color: var(--color-muted); transition: color var(--dur-short) var(--ease-out); }
+.route a::after { content: ""; position: absolute; inset: 0; }
+@media (hover: hover) { .route:hover a { color: var(--color-accent); } }
+.route a:active { color: var(--color-ink); }
+@media (prefers-reduced-motion: reduce) { .route a { transition: none; } }
 .route p { max-width: 48ch; margin-top: var(--space-2xs); color: var(--color-muted); }
 
 .what { display: grid; gap: var(--space-lg); }

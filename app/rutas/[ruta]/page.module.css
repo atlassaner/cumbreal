@@ -1,0 +1,50 @@
+/* Hallmark · page styles of the build stamped in app/globals.css (theme: custom, brand lock) */
+.hero { display: grid; padding-block: var(--space-lg) var(--section-gap-l); }
+.title { max-width: 20ch; font-size: var(--text-display-s); line-height: 1.06; }
+.lede { max-width: 46ch; margin-top: var(--space-md); font-size: var(--text-lead); line-height: 1.45; }
+/* Cumbi steps onto the ridge: behind the sheet's cut edge, never over its text. */
+.cumbi { justify-self: end; width: 104px; height: auto; margin-top: var(--space-md); margin-bottom: calc(-1 * var(--space-md)); }
+.project { display: grid; gap: var(--space-lg); margin-inline: calc(-1 * var(--gutter)); }
+.task { max-width: 26ch; font-size: var(--text-section); line-height: 1.12; }
+.project h3 { font: 600 var(--text-md)/1.4 var(--font-body); letter-spacing: 0; }
+.project h3:not(:first-child) { margin-top: var(--space-lg); }
+.project ul { display: flex; flex-wrap: wrap; column-gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }
+.start { justify-self: start; }
+
+.h2 { max-width: 16ch; font-size: var(--text-section); }
+.h3 { font-size: var(--text-title); line-height: 1.2; }
+.muted, .aside { color: var(--color-muted); }
+
+.study { display: grid; gap: var(--space-lg); padding-bottom: var(--section-gap-l); }
+.levels { display: grid; margin: 0; padding: 0; list-style: none; }
+.levels li { display: grid; gap: var(--space-2xs); padding-block: var(--space-md) var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
+.levels strong { font-weight: 600; }
+.levels a { display: inline-block; padding-block: var(--space-2xs); }
+.levels a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.levels a:active { color: var(--color-ink); }
+
+.work { padding-block: calc(var(--ridge) + var(--space-2xl)) var(--section-gap-s); }
+.jobs { display: grid; margin: var(--space-xl) 0 0; padding: 0; list-style: none; }
+.jobs li { padding-block: var(--space-md) var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
+.jobs p, .limits p { max-width: 46ch; margin-top: var(--space-2xs); }
+.limits { display: grid; gap: var(--space-lg); margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
+
+@media (min-width: 60rem) {
+  .hero { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); padding-top: var(--space-xl); }
+  .head { grid-column: 1 / span 9; }
+  .title { max-width: 24ch; }
+  .cumbi { grid-column: 10 / span 3; align-self: end; width: 184px; margin: 0 var(--space-3xl) calc(-1 * var(--space-xl)) 0; }
+  .project { grid-column: 1 / -1; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); margin: 0; padding-bottom: var(--space-xl); }
+  .task { grid-column: 1 / span 8; }
+  .notes { grid-column: 9 / span 4; grid-row: 1 / span 2; }
+  .start { grid-column: 1 / span 8; }
+  .study { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 0; column-gap: var(--gap-columns); align-items: start; }
+  .study .h2 { grid-column: 1 / span 4; }
+  .levels, .aside { grid-column: 6 / span 7; }
+  .levels li { grid-template-columns: minmax(0, 3fr) minmax(0, 4fr); column-gap: var(--gap-columns); padding-block: var(--space-lg) var(--space-xl); }
+  .work { padding-bottom: var(--section-gap-l); }
+  .work .h2 { max-width: none; }
+  .jobs li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap-columns); padding-block: var(--space-xl); }
+  .jobs p { margin-top: 0; font-size: var(--text-lead); }
+  .limits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); margin-top: var(--space-3xl); padding-top: 0; border-top: 0; }
+}

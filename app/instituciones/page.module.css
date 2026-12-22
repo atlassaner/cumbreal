@@ -1,0 +1,49 @@
+/* Hallmark · page styles of the build stamped in app/globals.css (theme: custom, brand lock) */
+.hero { display: grid; gap: var(--space-xl); padding-block: var(--space-lg) var(--section-gap-s); }
+.head { display: grid; justify-items: start; align-content: start; gap: var(--space-md); }
+.title { max-width: 14ch; font-size: var(--text-display-s); line-height: 1.06; }
+.lede { max-width: 32ch; font-size: var(--text-lead); line-height: 1.45; }
+.hoja { margin: 0; }
+/* A sheet of white paper would leave the palette, so the print sits on the field tone behind a hairline. */
+.hoja img { width: 100%; border: var(--rule-hair) solid var(--color-rule); }
+.hoja figcaption { margin-top: var(--space-xs); color: var(--color-muted); font-size: var(--text-sm); }
+
+.h2 { max-width: 18ch; font-size: var(--text-section); }
+.h3 { font-size: var(--text-title); line-height: 1.2; }
+.aside { max-width: 36ch; margin-top: var(--space-md); color: var(--color-muted); }
+
+.terms, .method, .contact { display: grid; gap: var(--space-lg); padding-bottom: var(--section-gap-l); }
+/* The page ends on its action, on the field paper. */
+.close { background: var(--color-paper-2); }
+.contact { padding-block: var(--space-2xl); }
+.list { margin: 0; }
+.list > div { display: grid; gap: var(--space-2xs); padding-block: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
+.list dt { color: var(--color-muted); }
+.list dd { margin: 0; font: 500 var(--text-title)/1.25 var(--font-display); letter-spacing: -0.01em; font-variant-numeric: lining-nums; }
+
+.state { margin-bottom: var(--section-gap-l); padding-block: calc(var(--ridge) + var(--space-2xl)) var(--space-3xl); }
+.split { display: grid; gap: var(--space-lg); }
+.split ul { margin: var(--space-sm) 0 0; padding-left: 1.1em; }
+.split li { font-size: var(--text-lead); }
+.split li + li { margin-top: var(--space-sm); }
+
+.prose { display: grid; justify-items: start; gap: var(--space-md); max-width: 60ch; }
+.hoja a, .prose a { padding-block: var(--space-2xs); }
+.prose a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.prose a:active { color: var(--color-ink); }
+
+@media (min-width: 60rem) {
+  .hero, .terms, .method, .contact, .split { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: start; }
+  .hero { padding-top: var(--space-xl); }
+  .head { grid-column: 1 / span 6; gap: var(--space-lg); padding-top: var(--space-2xl); }
+  .hoja { grid-column: 8 / span 5; }
+  .terms > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: end; }
+  .terms .h2, .method .h2, .contact .h2 { grid-column: 1 / span 5; }
+  .terms .aside, .prose { grid-column: 7 / span 6; }
+  .list { grid-column: 1 / -1; }
+  .list > div { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: baseline; padding-block: var(--space-lg); }
+  .split { row-gap: var(--space-xl); }
+  .split .h2 { grid-column: 1 / -1; max-width: none; }
+  .split > div:nth-of-type(1) { grid-column: 1 / span 5; }
+  .split > div:nth-of-type(2) { grid-column: 7 / span 6; }
+}

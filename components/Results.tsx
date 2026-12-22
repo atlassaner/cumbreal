@@ -5,14 +5,14 @@ import Link from 'next/link';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { createDiagnosis, type DiagnosisResult } from '@/lib/diagnosis';
 import { answeredCount, handoff, readDraft, readResult, TOTAL } from '@/lib/draft';
-import { PATHWAYS } from '@/lib/pathways';
-import { listEs, points, routeGroups, scoreOrder, type RouteItem } from '@/lib/results';
+import { PATHWAYS, routeHref } from '@/lib/pathways';
+import { dateEs, listEs, points, routeGroups, scoreOrder, type RouteItem } from '@/lib/results';
 import { DIMENSIONS, HOLLAND_TYPES } from '@/lib/riasec';
-import { clearLocalData, GUEST_DIAGNOSIS_KEY, storageWorks, writeLocal } from '@/lib/storage';
+import { GUEST_DIAGNOSIS_KEY, storageWorks, writeLocal } from '@/lib/storage';
+import EraseData from './EraseData';
 import s from './Results.module.css';
 
 type View = { kind: 'result'; r: DiagnosisResult } | { kind: 'empty'; draft: number; unreadable: boolean; deleted: boolean };
-type Focus = 'h1' | 'trigger' | 'keep' | null;
 
 const LEADS = {
   'low-interest':
@@ -20,8 +20,6 @@ const LEADS = {
   'no-interest':
     'Marcaste «Me desagrada mucho» en las 18 actividades, así que no hay nada que ordenar. Es una respuesta válida. Mira las ocho rutas: quizás te interesa algo que estas preguntas no cubren.',
 };
-
-const date = (iso: string) => new Intl.DateTimeFormat('es-SV', { dateStyle: 'long' }).format(new Date(iso));
 
 function lead(r: DiagnosisResult) {
   if (r.status === 'differentiated') return `Lo que más te interesó: ${listEs(scoreOrder(r).slice(0, 3).map((d) => HOLLAND_TYPES[d].name))}.`;
@@ -32,19 +30,16 @@ function lead(r: DiagnosisResult) {
 // Every state of /resultados (rebuild/ux.md §2.3 to §5.6), plus the one-page print sheet (§4.6).
 export default function Results() {
   const h1Ref = useRef<HTMLHeadingElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const keepRef = useRef<HTMLButtonElement>(null);
-  const focusNext = useRef<Focus>(null);
+  const focusH1 = useRef(false);
   const [view, setView] = useState<View | null>(null);
   const [storageOk, setStorageOk] = useState(true);
   const [saved, setSaved] = useState<'' | 'saved' | 'memory'>('');
-  const [confirming, setConfirming] = useState(false);
 
   useEffect(() => {
     const { result, unreadable } = readResult();
     const { draft } = readDraft();
     // Focus moves only when the student arrives by finishing the questions; a plain load leaves it where the browser puts it.
-    if (handoff.focusResults) focusNext.current = 'h1';
+    focusH1.current = handoff.focusResults;
     handoff.focusResults = false;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- storage exists only in the browser; reading it during render would mismatch the server HTML.
     setStorageOk(storageWorks());
@@ -52,11 +47,9 @@ export default function Results() {
   }, []);
 
   useEffect(() => {
-    const t = focusNext.current;
-    const el = t && { h1: h1Ref, trigger: triggerRef, keep: keepRef }[t].current;
-    if (!el) return;
-    focusNext.current = null;
-    el.focus();
+    if (!focusH1.current) return;
+    focusH1.current = false;
+    h1Ref.current?.focus();
   });
 
   const r = view?.kind === 'result' ? view.r : null;
@@ -71,15 +64,8 @@ export default function Results() {
     setView({ kind: 'result', r: next });
   }
 
-  function keep() {
-    focusNext.current = 'trigger';
-    setConfirming(false);
-  }
-
   function erase() {
-    clearLocalData();
-    setConfirming(false);
-    focusNext.current = 'h1';
+    focusH1.current = true;
     setView({ kind: 'empty', draft: 0, unreadable: false, deleted: true });
   }
 
@@ -161,7 +147,7 @@ export default function Results() {
                     Algunas de tus áreas más altas quedaron empatadas. Entre ellas seguimos un orden fijo (Realista, Investigador, Artístico, Social, Emprendedor, Convencional), no una preferencia tuya.
                   </p>
                 )}
-                <p className={s.date}>Respondiste el {date(r.completedAt)}.</p>
+                <p className={s.date}>Respondiste el {dateEs(r.completedAt)}.</p>
               </>
             )}
           </div>
@@ -223,6 +209,14 @@ export default function Results() {
                   <h3 className={s.h3}>{chosen.title}</h3>
                   <p className={s.body}>{chosen.starterProject}</p>
                   <p className={s.body}>Qué guardar como evidencia: {chosen.evidence}</p>
+                  <p className={s.next}>
+                    <Link className={`link ${s.tall}`} href="/mi-recorrido">
+                      Registrar lo que hiciste
+                    </Link>
+                    <Link className={`link ${s.tall}`} href={routeHref(chosen.id)}>
+                      Ver dónde se estudia
+                    </Link>
+                  </p>
                 </>
               ) : (
                 <p className={s.body}>Todavía no elegiste un proyecto. Elige uno arriba.</p>
@@ -266,34 +260,7 @@ export default function Results() {
                 </Link>
               </p>
               <p className="q-note">Tus respuestas y tu resultado se guardan solo en este navegador.</p>
-              {!confirming ? (
-                <button
-                  ref={triggerRef}
-                  type="button"
-                  className="btn-quiet"
-                  onClick={() => {
-                    focusNext.current = 'keep';
-                    setConfirming(true);
-                  }}
-                >
-                  Borrar mis datos de este dispositivo
-                </button>
-              ) : (
-                <div className="confirm" role="group" aria-labelledby="d-confirm" aria-describedby="d-detail" onKeyDown={(e) => e.key === 'Escape' && keep()}>
-                  <p id="d-confirm" className={s.ask}>
-                    ¿Borrar tus datos de este dispositivo?
-                  </p>
-                  <p id="d-detail">Se borran tus respuestas, tu resultado y el proyecto que elegiste. No se puede deshacer.</p>
-                  <div className="confirm-actions">
-                    <button type="button" className="btn-quiet" onClick={erase}>
-                      Borrar mis datos
-                    </button>
-                    <button ref={keepRef} type="button" className="btn-quiet" onClick={keep}>
-                      Conservar mis datos
-                    </button>
-                  </div>
-                </div>
-              )}
+              <EraseData onErased={erase} />
             </div>
           </>
         )}
@@ -313,7 +280,7 @@ function PrintSheet({ r, matched, order }: { r: DiagnosisResult; matched: RouteI
     <div className={s.sheet}>
       <Image className={s.sheetLogo} src="/brand/cumbreal-logo-64.webp" width={180} height={32} alt="" />
       <h2 className={s.sheetTitle}>Mi exploración de intereses</h2>
-      <p>Fecha: {date(r.completedAt)}</p>
+      <p>Fecha: {dateEs(r.completedAt)}</p>
       <p>Exploración de intereses de 18 preguntas. No es un diagnóstico ni una prueba validada: describe mis intereses de ese día.</p>
 
       <h3>Mis seis áreas (de 0 a 12)</h3>

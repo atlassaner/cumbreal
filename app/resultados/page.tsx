@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import SiteFooter from '@/components/SiteFooter';
 import SiteHeader from '@/components/SiteHeader';
 import Results from '@/components/Results';
 import { og } from '@/lib/meta';
@@ -26,14 +27,7 @@ export default function ResultadosPage() {
           </div>
         </noscript>
       </main>
-      <footer className={`container ${s.footer}`}>
-        <p>
-          <a className="link" href="mailto:cumbreal.cc@gmail.com">
-            Escríbenos: cumbreal.cc@gmail.com
-          </a>
-        </p>
-        <p className={s.small}>Cumbreal es un prototipo para estudiantes de El Salvador.</p>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

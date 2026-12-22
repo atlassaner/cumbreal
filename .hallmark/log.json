@@ -1,5 +1,35 @@
 [
  {
+  "shape": "four page types in the locked system: a route page led by its starter project, an app screen for the log, an offer page led by the printed sheet, a privacy document led by its delete control",
+  "theme": "custom (brand lock)",
+  "axes": "light/slab-serif/cool",
+  "hero": "/rutas: head left, Cumbi explorando on the ridge, the project on a full-width sheet; /instituciones: head left, a capture of the real print sheet right; /privacidad: head left, the delete sheet right",
+  "nav": "logo left, one text link right",
+  "footer": "hairline, four site links, mail, one line on the prototype",
+  "imagery": "Cumbi explorando and levels 1 to 5; one capture of /resultados' print sheet with test answers",
+  "photos": [],
+  "entry": "/rutas/[ruta], /mi-recorrido, /instituciones, /privacidad",
+  "fingerprint": {
+   "heading": "left-aligned Besley heads",
+   "body": "ruled rows beside or under the head",
+   "divider": "mirrored ridge into the field band; hairlines in lists",
+   "buttons": "one amber filled primary a screen, typographic quiet buttons",
+   "images": "flat, no shadows",
+   "reveal": "none"
+  },
+  "sections": [
+   "route: project sheet, three ways to study, three jobs",
+   "log: form, Cumbi's gear, entries",
+   "institutions: sheet, terms, works and missing, method, mail",
+   "privacy: delete, what stays, what leaves"
+  ],
+  "signature": "each saved entry gives Cumbi one more piece of gear",
+  "waived": [],
+  "prompt": "Cumbreal Phase B: route pages, a local log, institutions and privacy",
+  "date": "2026-12-21",
+  "mode": "build"
+ },
+ {
   "shape": "the question first, then the climb (custom; nearest 03 Marquee Hero with a live form as the hero)",
   "theme": "custom (brand lock: cream, field, ink, deep teal, one amber fill; Besley 500 + Figtree 400/600)",
   "axes": "light/slab-serif/cool",

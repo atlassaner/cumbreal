@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 
+export const SITE = 'https://cumbreal.vercel.app';
+
 // A page's openGraph replaces the layout's whole object, so every route builds its own from this.
 export const og = (title: string, description: string, url: string): Metadata['openGraph'] => ({
   type: 'website',

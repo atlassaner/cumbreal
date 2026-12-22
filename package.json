@@ -11,7 +11,7 @@
     "test:diagnosis": "node --test tests/diagnosis.test.cjs",
     "format": "prettier --write app lib components tests",
     "test:storage": "node --test tests/draft.test.cjs",
-    "test": "node --test tests/diagnosis.test.cjs tests/draft.test.cjs tests/results.test.cjs"
+    "test": "node --test tests/diagnosis.test.cjs tests/draft.test.cjs tests/results.test.cjs tests/journal.test.cjs"
   },
   "dependencies": {
     "lucide-react": "^0.446.0",

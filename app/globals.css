@@ -8,6 +8,8 @@
 /* Hallmark · waive 44a · theme: custom, whose hero is free (direction.md); Next strips CSS comments, so the render tier cannot read that from the served stylesheet · the question sheet stands in the paper-cut landscape band, which runs to the bottom edge of the first screen on purpose */
 /* Hallmark · waive 44c · theme: custom, whose hero is free (direction.md); Next strips the stamp from the served CSS · /resultados opens on a document title and the student's own lead, and the six scores follow straight under it */
 /* Hallmark · dismissed 77 · rebuild/PLAN.md §4 fixes the home at five parts (hero, three stretches, routes, lo que es, summit footer); /explorar and /resultados are tools, not landing strips */
+/* Hallmark · Phase B finish-review: subagent · 8 findings · 6 resolved, 2 partial · gap: what the $250 pilot includes waits for the owner; the level 4 rope is cream on cream in the brand's own SVG; the delete control keeps the house's quiet style */
+/* Hallmark · dismissed 58 · Phase B content pages sit at 84 to 94 words on their fullest screen, under the 95 limit: sources, limits and safety notes are the content there */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -37,7 +39,7 @@ html:not(.js) .js-only { display: none; }
 .btn[aria-busy="true"] { cursor: progress; }
 
 /* Secondary actions are typographic: ink, underlined, a full 44px target. */
-.btn-quiet { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-2xs); border: 0; border-radius: var(--radius-control); background: transparent; color: var(--color-ink); font: 600 var(--text-md)/1.2 var(--font-body); text-align: left; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; cursor: pointer; transition: color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn-quiet { display: inline-flex; align-items: center; min-height: 44px; margin-left: calc(-1 * var(--space-2xs)); padding: 0 var(--space-2xs); border: 0; border-radius: var(--radius-control); background: transparent; color: var(--color-ink); font: 600 var(--text-md)/1.2 var(--font-body); text-align: left; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; cursor: pointer; transition: color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
 @media (hover: hover) { .btn-quiet:hover { color: var(--color-accent); } }
 .btn-quiet:active { transform: translateY(1px); }
 .btn-quiet:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }

@@ -1,0 +1,5 @@
+/* Hallmark · page styles of the build stamped in app/globals.css (theme: custom, brand lock) */
+.main { min-height: 100svh; padding-block: var(--space-xl) var(--section-gap-s); }
+.noscript { display: grid; gap: var(--space-md); max-width: 65ch; }
+.title { font-size: var(--text-section); }
+.tall { display: inline-flex; align-items: center; min-height: 44px; justify-self: start; }

@@ -19,7 +19,6 @@ const {
   applyDiagnosis,
 } = require('../lib/diagnosis.ts');
 const { DIMENSIONS, hollandCode } = require('../lib/riasec.ts');
-const { progression } = require('../lib/progression.ts');
 const { PATHWAYS } = require('../lib/pathways.ts');
 const answers = (scores) => Object.fromEntries(QUESTIONS.map((q) => [q.id, scores[DIMENSIONS.indexOf(q.dimension)]]));
 
@@ -143,16 +142,6 @@ test('1,000 deterministic varied profiles keep scores bounded, ranking stable an
   }
 });
 
-test('progression: level boundaries every 250 XP, capped at level 5', () => {
-  const at = (xp) => progression(xp);
-  assert.deepEqual([at(0).level, at(249).level, at(250).level, at(999).level, at(1000).level, at(99999).level], [1, 1, 2, 4, 5, 5]);
-  assert.equal(at(0).percent, 0);
-  assert.equal(at(125).percent, 50);
-  assert.equal(at(250).percent, 0);
-  assert.equal(at(1000).percent, 100);
-  assert.equal(at(1000).next, null);
-  assert.equal(at(0).next, 250);
-});
 test('applyDiagnosis sets affinity, onboards, gives 50 XP once and never lowers XP', () => {
   const d = createDiagnosis(answers([2, 5, 3, 1, 2, 4]), 'software');
   const fresh = applyDiagnosis({ xp: 0, name: 'x' }, d);
