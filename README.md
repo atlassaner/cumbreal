@@ -1,83 +1,145 @@
-# Cumbreal
+<div align="center">
 
-Spanish-language educational guidance prototype for students and institutions in El Salvador. The corrected V2 design uses a cream editorial interface and Cumbi mountain-explorer artwork reconstructed from the supplied v2.1 references.
+<a href="https://cumbreal.vercel.app"><img src="public/brand/cumbreal-logo.svg" alt="Cumbreal" width="300"></a>
+
+### Antes de la cumbre, prueba el camino.
+
+Career exploration for students in El Salvador.<br>
+Answer 18 questions, compare eight study routes and start with one small project.
+
+[![Live site](https://img.shields.io/badge/live-cumbreal.vercel.app-28697A?style=flat-square)](https://cumbreal.vercel.app)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-22313A?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![React 18](https://img.shields.io/badge/React-18-3B8078?style=flat-square&logo=react&logoColor=white)](https://react.dev)
+[![TypeScript 5](https://img.shields.io/badge/TypeScript-5-28697A?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+![Status: prototype](https://img.shields.io/badge/status-prototype-F2AA2E?style=flat-square)
+
+[**Try it**](https://cumbreal.vercel.app) · [How it works](#how-it-works) · [Run locally](#run-locally) · [Documentation](#documentation)
+
+<a href="https://cumbreal.vercel.app"><img src="docs/images/home.png" alt="Cumbreal home page: the first question beside Cumbi, the mountain mascot, over a paper-cut Salvadoran landscape" width="100%"></a>
+
+</div>
+
+## About
+
+Cumbreal helps students try a direction before committing to it. It turns their interests into study routes in El Salvador, then suggests a small project they can do now. The site is in Spanish, free, and needs no account.
+
+## Features
+
+- **Interest exploration.** 18 activities, one per screen, scored across the six RIASEC areas.
+- **Eight Salvadoran routes.** Each one lists vocational, technical and university options with links to their sources.
+- **A starter project per route.** Includes what to save as evidence and which skills it practices.
+- **24 occupation examples.** Three per route, drawn from graduate profiles and curricula.
+- **A printable sheet.** Students can take their results to a counselor.
+- **A personal log.** Students note what they did and learned, and Cumbi earns gear along the way.
+- **Private by design.** No accounts, database, cookies or analytics. Answers are saved only in the browser and can be erased at any time.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/explorar.png" alt="Questionnaire showing question 1 of 18 with five answer options"></td>
+    <td width="50%"><img src="docs/images/ruta.png" alt="Software route page with its starter project and the evidence to save"></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Questionnaire</strong></td>
+    <td align="center"><strong>Route page</strong></td>
+  </tr>
+</table>
+
+## How it works
+
+```mermaid
+flowchart LR
+  A[18 questions] --> B[Six interest areas]
+  B --> C[Match with 8 routes]
+  C --> D[Choose a starter project]
+  D --> E[Log progress]
+  C --> F[Print the sheet]
+```
+
+Answers become a six-part interest profile, which is compared with each route using cosine similarity. If the answers are uniform or show low interest, Cumbreal says so and does not force a ranking. Every route stays open to browse.
+
+### Routes
+
+| Route | Field |
+| --- | --- |
+| [Desarrollo de software y web](https://cumbreal.vercel.app/rutas/software) | Technology |
+| [Salud comunitaria y enfermería](https://cumbreal.vercel.app/rutas/salud) | Health |
+| [Diseño digital y comunicación multimedia](https://cumbreal.vercel.app/rutas/diseno) | Design and communication |
+| [Electrotecnia, mecatrónica y energías renovables](https://cumbreal.vercel.app/rutas/energia) | Industry and energy |
+| [Administración, finanzas y emprendimiento](https://cumbreal.vercel.app/rutas/negocios) | Business |
+| [Agroindustria sostenible y ciencias ambientales](https://cumbreal.vercel.app/rutas/agroindustria) | Agriculture and environment |
+| [Turismo sostenible y gestión cultural](https://cumbreal.vercel.app/rutas/turismo) | Tourism and culture |
+| [Logística, aduanas y análisis operativo](https://cumbreal.vercel.app/rutas/logistica) | Logistics |
 
 ## Run locally
 
-```powershell
+Requires [Node.js](https://nodejs.org) 20.9 or later.
+
+```bash
+git clone https://github.com/atlassaner/cumbreal.git
+cd cumbreal
 npm install
 npm run dev
 ```
 
-Open [the local app](http://localhost:3000). For a production-mode preview, run `npm run build` then `npm start`.
+Open <http://localhost:3000>. No environment variables are needed.
 
-## Validation
+<details>
+<summary><strong>All commands</strong></summary>
 
-```powershell
-npm run build
-npm run lint
-npm run typecheck
-npm run test:diagnosis
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm start` | Serve the production build |
+| `npm test` | Run the logic tests |
+| `npm run lint` | Check the code with ESLint |
+| `npm run typecheck` | Check types with TypeScript |
+| `npm run format` | Format the code with Prettier |
+
+</details>
+
+## Project structure
+
+```text
+app/          Pages, global styles and design tokens
+components/   Questionnaire, results, log and visual effects
+lib/          Scoring, route catalog, occupations and browser storage
+tests/        Logic tests, run with the Node.js test runner
+docs/         Method, sources and project history
+public/       Brand assets, Cumbi and landscapes
 ```
 
-The older browser and design-audit scripts and reports were moved out of this project to `../archive/unslop/`.
+Built with Next.js, React, TypeScript, CSS Modules and three.js. Deployed on Vercel.
 
-## Vocational interest assessment
+## Scope and limits
 
-The onboarding questionnaire now has 18 RIASEC-based items, six interest scores, cosine matching against eight Salvadoran trajectories, transparent results, educational sources and a selectable starter project. Answers and results persist separately for each local profile. Uniform or low-interest answers do not receive a forced ranking. This custom adaptation is not psychometrically validated. See [method, source review and persistence details](docs/vocational-diagnosis.md).
+> [!IMPORTANT]
+> Cumbreal is a prototype for exploring interests. It is not a validated psychological test, and a match does not predict aptitude, admission or employment.
 
-The older visual/stress scripts below predate the new questionnaire and three-to-eight trajectory expansion; their previous onboarding expectations are historical. Use the diagnosis tests above for current scoring checks.
+- The institutions cited are information sources, not partners. Confirm programs, costs and admissions with each one.
+- Occupation examples are not job vacancies.
+- The log records what students write. It does not certify skills.
 
-The interface calls this flow **interest exploration**, not a validated psychological diagnosis. Onboarding and the result interpretation also link to the official external [O*NET® Interest Profiler in Spanish](https://onetinterestprofiler.org/es/), a distinct 30-question instrument. Its occupational information concerns the United States; Cumbreal does not transfer answers, import its results or claim that its evidence validates the custom 18 items.
+## Documentation
 
-## Occupational exploration available now
+| Document | Contents |
+| --- | --- |
+| [Interest assessment](docs/vocational-diagnosis.md) | Scoring method and catalog sources; its account and dashboard notes describe the earlier version |
+| [Occupational exploration](docs/occupational-exploration.md) | Occupation sources and editorial criteria |
+| [Project origins](docs/project-origins.md) | The original New Hemisphere Learning concept |
+| [Changelog](CHANGELOG.md) | Notable changes |
 
-Each of the eight trajectories includes three static occupation examples, preparation to explore, and a link to a Salvadoran institution's graduate profile or curriculum. The panel appears on the homepage, in the selected questionnaire result, and in the dashboard's trajectory explorer. Where relevant, it also describes a self-employment or entrepreneurship possibility.
+## Future direction
 
-Occupation examples belong to the selected educational trajectory. They do not introduce another RIASEC-to-job scoring algorithm or claim that an interest profile establishes suitability for a profession. Preparation is an editorial summary of training profiles, not a verified set of employer hiring requirements. There are no live vacancies, salary forecasts, employer integrations, applications or placement guarantees. Starter projects and XP do not certify occupational competence.
+Possible next steps are a CV drafted from a student's own projects, human review through partner institutions, and links to verified opportunities. None of these exist today.
 
-The catalog is in `lib/occupations.ts`; the shared interface is `components/cumbreal/occupation-panel.tsx`. Sources were consulted on October 20, 2026. The ENA occupational reference is explicitly labeled as a historical 2023 catalog. The institutions cited are information sources, not Cumbreal partners. See [occupational sources and scope](docs/occupational-exploration.md).
+## Contact
 
-## Future direction: preparation and connection to employment
+Questions or ideas? Write to [cumbreal.cc@gmail.com](mailto:cumbreal.cc@gmail.com).
 
-The longer-term proposal is to accompany students from interest exploration through practical projects to employment preparation, including students in higher education, egresados and graduates. Future links to El Salvador's education and employment ecosystem would depend on actual institutional and employer partnerships.
-
-1. **Current prototype — explore occupations.** Connect the existing eight routes to sourced examples and preparation. This phase is implemented; it does not provide job placement.
-2. **After a pilot — draft a CV from a portfolio.** Help a student generate an editable CV from their recorded education, projects and explicitly supported skills. Include interests as preferences, separately from demonstrated abilities. Require student review; never invent experience, qualifications or proficiency from a RIASEC score, XP or simulated evidence review. The generation method, including whether AI is needed, remains to be evaluated.
-3. **With institutional partners — support preparation.** Explore authorized human review of evidence, CV feedback and interview practice. Establish which institution verifies each claim, how students consent to sharing, and what a reviewer or employer can access before connecting services.
-4. **With verified opportunities and employer partners — facilitate placement processes.** Explore internships, supervised referrals and applications to relevant local opportunities. Let students review and authorize each submission. Separate referrals, interviews, offers and sustained employment when reporting outcomes; placement remains an intended service, not a guaranteed result or a present capability.
-
-Employment, independent services and entrepreneurship are possible routes. Their relevance depends on the student's stage, preparation, preferences and available opportunities. No employer partnerships, automatic CV generation or placement pipeline are implemented today.
-
-## Working hypotheses and how to evaluate them
-
-These are product and impact hypotheses, not findings established by this prototype.
-
-| Hypothesis | Mechanism to investigate | Evidence to collect |
-| --- | --- | --- |
-| H1. Exploring interests alongside educational options and a small project can support a more informed choice. | Students can compare expectations with an actual activity before making a larger commitment. | Before/after understanding of alternatives, ability to explain a choice, project participation and follow-up decisions. Confidence alone is insufficient. |
-| H2. Relevant occupation examples can help connect education to possible work. | Students can identify tasks and preparation associated with a route. | Comprehension tasks and usefulness feedback, segmented by general/technical bachillerato and higher-education stage. Check that students distinguish examples from vacancies. |
-| H3. A portfolio-based, student-reviewed CV can make achievements easier to communicate. | Concrete project evidence may help students describe work they have actually done. | CV completion time, unsupported-claim rate, reviewer corrections and student/employer feedback, compared with the existing process. |
-| H4. Institutional and employer partnerships can improve access to suitable opportunities. | Reviewed evidence and explicit requirements could make referrals more relevant. | Verified opportunity availability, partner participation, eligible referrals, interviews, offers and employment retention. A referral count is not proof of placement. |
-| H5. Offering employment, freelancing and entrepreneurship pathways may serve different student goals. | Students are not required to treat salaried employment as their only destination. | Pathway preferences, project follow-through and barriers such as training, equipment, financing and market access. Interest in entrepreneurship is not proof of business viability. |
-| H6. Better-informed decisions may reduce avoidable changes of route and associated personal or educational costs. | Early exploration could reveal mismatched expectations sooner. | Longitudinal reasons for changes, completion and costs, with an appropriate comparison. Account for finances, access, academic preparation and family circumstances. Changing a route is not automatically a failure. |
-| H7. Institutions may pay for cohort-level guidance support while students access initial exploration freely. | Coordinators may value actionable summaries and professional support. | Buyer interviews, permitted pilot participation, letters of interest and paid commitments. This is a business-model experiment, not an implemented offer or proof of willingness to pay. |
-
-The defensible central proposition is that accessible guidance, practical exploration and clearer connections to education and work may improve decision quality. The current prototype does not establish reductions in dropout, scholarship displacement, public-budget waste, productivity losses or changes in GDP. Not earning a credential does not mean all learning or investment was wasted. National graduation and education-budget figures require properly defined populations, periods and sources before use.
-
-Professional review of the questionnaire, local psychometric validation, usability, market demand and employment outcomes require different evidence. An established RIASEC instrument's evidence does not automatically validate Cumbreal's adapted questions or editorial route mapping. Charging for an assessment or receiving positive demo feedback does not establish assessment validity.
-
-## Prototype boundaries
-
-Profiles and per-profile activities live only in this browser. Passwords are checked against a salted local PBKDF2 verifier; browser storage can be edited and this is not production authentication. Use test data and a disposable test password. Sign out or delete a local profile from the sidebar. New profiles do not import older shared demo records.
-
-Google OAuth, password-reset email, server persistence, authorized evidence review, and scientifically validated career matching are not connected. The interface explicitly represents these limits. Evidence verification is a clearly labeled local simulation.
-
-The institutions page opens an editable email draft to `cumbreal.cc@gmail.com`; the visitor chooses whether to send it in their own email client. Cumbreal does not submit or store an institutional form. The page states that the prototype is free and presents proposed institutional pricing ($500/month for up to 100 students) and a proposed four-week pilot ($250 for up to 100), subject to agreement. The contemplated $5/month individual subscription still requires scope and demand validation. There is no checkout, active paid offer or automatic renewal.
-
-## Design and delivery evidence
-
-
-No new npm dependencies were introduced for this redesign.
-
-The repository's original New Hemisphere Learning concept is retained in [historical project origins](docs/project-origins.md). Its proposed integrations and AI features describe the earlier vision, not current capabilities.
+<div align="center">
+<br>
+<img src="public/brand/cumbi/celebrando.svg" alt="Cumbi celebrating" width="110">
+<br>
+<sub>Made in El Salvador</sub>
+</div>
